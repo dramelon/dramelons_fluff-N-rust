@@ -1,0 +1,12 @@
+/target
+raw_flies
+.env
+archived
+
+# Read-only copy of the old Node.js project. It holds real secrets (.env),
+# its own .git, and databases with user data. Never commit it.
+/archived/
+.DS_Store
+
+# Runtime data (databases, editable JSON). Not source code.
+/data/
