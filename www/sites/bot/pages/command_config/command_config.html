@@ -1,0 +1,116 @@
+<!--
+  One command's settings in one server
+  (bot site /servers/{guild_id}/configs/{command}): a fragment for the
+  "page" template. command_config.js builds the settings form from the
+  schema in GET /v1/bot/servers/{guild_id}/configs/{command} and saves it
+  with POST to the same path. A command can add its own panel (see
+  COMMAND_PANELS in command_config.js; /theme has one). Based on the old
+  dashboard's views/bot/server_config.html.
+-->
+<div class="command-config-page dashboard-container dash-page">
+	<nav class="dash-breadcrumb" aria-label="Breadcrumb">
+		<a href="/servers">
+			<span class="material-symbols-outlined" aria-hidden="true">dns</span>
+			<span>Servers</span>
+		</a>
+		<span class="dash-breadcrumb-sep" aria-hidden="true">/</span>
+		<a id="crumbGuild" href="#">Server</a>
+		<span class="dash-breadcrumb-sep" aria-hidden="true">/</span>
+		<span class="dash-breadcrumb-current" id="crumbCommand" aria-current="page">Loading…</span>
+	</nav>
+
+	<!-- Hero: the command -->
+	<header class="hero-banner command-hero">
+		<div class="command-hero-main">
+			<div class="command-hero-icon" aria-hidden="true">
+				<span class="material-symbols-outlined" id="commandIcon">terminal</span>
+			</div>
+			<div class="hero-content">
+				<div class="hero-tag">
+					<span class="material-symbols-outlined" aria-hidden="true">settings</span>
+					<span id="commandCategory">Command Settings</span>
+				</div>
+				<h1 class="hero-title command-hero-title">
+					<span class="command-slash">/</span><span id="commandName">…</span>
+				</h1>
+				<p class="hero-desc" id="commandDescription">Loading the command…</p>
+				<div class="command-hero-meta" id="commandMeta"></div>
+			</div>
+		</div>
+		<div class="hero-status-pill command-status-pill" id="settingsStatus" data-state="loading">
+			<span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span>
+			<span id="settingsStatusText">Loading…</span>
+		</div>
+	</header>
+
+	<!-- Shown instead of the layout when the page cannot be loaded -->
+	<div id="pageError" hidden></div>
+
+	<div class="config-layout" id="pageBody">
+		<div class="config-main">
+			<!-- Command-specific panel (filled by COMMAND_PANELS; hidden for most commands) -->
+			<section class="dashboard-section-panel" id="commandPanel" hidden></section>
+
+			<!-- Settings form, built from the command's schema -->
+			<section class="dashboard-section-panel" aria-labelledby="settingsTitle">
+				<div class="dashboard-section-header">
+					<h2 class="dashboard-section-title" id="settingsTitle">
+						<span class="material-symbols-outlined dash-text-primary" aria-hidden="true">tune</span>
+						<span>Settings</span>
+					</h2>
+					<button type="button" class="btn btn-secondary settings-reset-btn" id="resetDefaultsBtn" hidden>
+						<span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+						<span>Reset to defaults</span>
+					</button>
+				</div>
+				<form id="settingsForm" class="settings-form" novalidate>
+					<div class="settings-list" id="settingsList">
+						<div class="dash-skeleton-card" aria-hidden="true"></div>
+						<div class="dash-skeleton-card" aria-hidden="true"></div>
+					</div>
+				</form>
+			</section>
+		</div>
+
+		<aside class="config-side">
+			<!-- How to use it in Discord -->
+			<section class="dashboard-section-panel side-panel" aria-labelledby="usageTitle">
+				<div class="dashboard-section-header">
+					<h2 class="dashboard-section-title" id="usageTitle">
+						<span class="material-symbols-outlined dash-text-secondary" aria-hidden="true">keyboard_command_key</span>
+						<span>In Discord</span>
+					</h2>
+				</div>
+				<ul class="usage-list" id="usageList"></ul>
+			</section>
+
+			<!-- Facts about the command -->
+			<section class="dashboard-section-panel side-panel" aria-labelledby="aboutTitle">
+				<div class="dashboard-section-header">
+					<h2 class="dashboard-section-title" id="aboutTitle">
+						<span class="material-symbols-outlined dash-text-secondary" aria-hidden="true">info</span>
+						<span>About</span>
+					</h2>
+				</div>
+				<dl class="about-list" id="aboutList"></dl>
+			</section>
+		</aside>
+	</div>
+
+	<!-- Sticky bar while there are unsaved changes -->
+	<div class="unsaved-bar" id="unsavedBar" role="region" aria-label="Unsaved changes" hidden>
+		<div class="unsaved-bar-content">
+			<p class="unsaved-message">
+				<span class="material-symbols-outlined" aria-hidden="true">warning</span>
+				<span>You have unsaved changes.</span>
+			</p>
+			<div class="unsaved-actions">
+				<button type="button" class="btn btn-secondary" id="discardBtn">Discard</button>
+				<button type="button" class="btn btn-primary" id="saveBtn">
+					<span class="material-symbols-outlined" aria-hidden="true">save</span>
+					<span>Save changes</span>
+				</button>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "id": "root",
+      "subdomain": "",
+      "path": "sites/root"
+    },
+    {
+      "id": "bot",
+      "subdomain": "bot",
+      "path": "sites/bot"
+    }
+  ]
+}

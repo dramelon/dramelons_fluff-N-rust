@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<meta name="robots" content="noindex" />
+	<title>_drameloN's Profile - Homepage Editor</title>
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+		rel="stylesheet" />
+	<!-- Link to Stylesheet -->
+	<link rel="stylesheet" href="/styles/style.css">
+	<link rel="stylesheet" href="/styles/editor.css">
+</head>
+
+<body class="portfolio-page editor-page">
+
+	<!-- Background glow -->
+	<div class="bg-glowing-orb primary"></div>
+	<div class="bg-glowing-orb secondary"></div>
+
+	<!-- Top Navigation Bar -->
+	<header id="navHeader">
+		<div class="header-container">
+			<a href="/" class="brand-logo">
+				<div class="logo-circle">
+					<span class="logo-icon">🍉</span>
+				</div>
+				<span>_drameloN</span>
+			</a>
+			<span class="editor-header-pill">Event Editor</span>
+			<a href="/" class="btn btn-secondary btn-small">View profile</a>
+		</div>
+	</header>
+
+	<!-- Main Editor Workspace Layout -->
+	<main class="editor-layout">
+
+		<!-- Left: Calendar view -->
+		<section class="glass-card editor-card" aria-labelledby="calendarTitle">
+			<div class="editor-card-title">
+				<span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+				<h2 class="text-headline-md" id="calendarTitle">Event Calendar</h2>
+			</div>
+			<p class="editor-hint">Select a date from the 4-week calendar below to load and modify its events.</p>
+
+			<div class="calendar-grid editor-calendar" id="calendarGrid">
+				<div class="calendar-day-header sunday-color">S</div>
+				<div class="calendar-day-header monday-color">M</div>
+				<div class="calendar-day-header tuesday-color">T</div>
+				<div class="calendar-day-header wednesday-color">W</div>
+				<div class="calendar-day-header thursday-color">T</div>
+				<div class="calendar-day-header friday-color">F</div>
+				<div class="calendar-day-header saturday-color">S</div>
+				<!-- Day cells come from /v1/root/about_me/calendar (editor.js) -->
+			</div>
+			<p class="editor-status" id="calendarStatus" role="status"></p>
+		</section>
+
+		<!-- Right: Details form editing -->
+		<section class="glass-card editor-card" aria-labelledby="selectedDateTitle">
+			<div class="editor-card-title">
+				<span class="material-symbols-outlined" aria-hidden="true">edit_calendar</span>
+				<h2 class="text-headline-md" id="selectedDateTitle">Select a Date</h2>
+			</div>
+
+			<div class="editor-content" id="editorContent" hidden>
+				<div>
+					<h3 class="editor-section-label">Events Scheduled</h3>
+					<div id="eventsListContainer">
+						<!-- List of events for selected day -->
+					</div>
+				</div>
+
+				<form id="addEventForm" novalidate>
+					<label class="editor-section-label" for="newEventInput">Add New Event</label>
+					<div class="input-group">
+						<input type="text" id="newEventInput" class="form-input" autocomplete="off"
+							placeholder="e.g. Minecraft Stream at 8 PM">
+						<button type="submit" id="addEventBtn" class="btn btn-primary">Add</button>
+					</div>
+				</form>
+				<p class="editor-status" id="eventStatus" role="status"></p>
+			</div>
+
+			<div class="editor-empty" id="noSelectionMsg">
+				<span class="material-symbols-outlined" aria-hidden="true">touch_app</span>
+				<p class="text-body-md">Click any day cell on the calendar to begin editing.</p>
+			</div>
+		</section>
+
+		<!-- About Me Section Editor Card -->
+		<section class="glass-card editor-card editor-card-wide" aria-labelledby="bioTitle">
+			<div class="editor-card-title">
+				<span class="material-symbols-outlined" aria-hidden="true">person_edit</span>
+				<h2 class="text-headline-md" id="bioTitle">About Me Section Text</h2>
+			</div>
+			<p class="editor-hint">Edit the content for your standalone "About Me" section on your profile. Leave empty
+				to hide the section.</p>
+			<form class="editor-bio-form" id="bioForm" novalidate>
+				<label class="visually-hidden" for="aboutMeBioInput">About Me text</label>
+				<textarea id="aboutMeBioInput" class="form-input editor-bio-input" disabled
+					placeholder="Write your About Me bio... HTML tags like <img> or <strong> are supported."></textarea>
+				<div class="editor-actions">
+					<span class="editor-char-count" id="bioCharCount" aria-live="polite"></span>
+					<button type="submit" id="saveBioBtn" class="btn btn-primary" disabled>Save About Me</button>
+				</div>
+				<p class="editor-status" id="bioStatus" role="status"></p>
+			</form>
+		</section>
+
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<p>&copy; 2026 _drameloN🍉 | Made with ❤️ and fluffs~</p>
+	</footer>
+
+	<script src="/scripts/editor.js"></script>
+</body>
+
+</html>

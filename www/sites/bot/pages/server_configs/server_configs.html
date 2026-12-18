@@ -1,0 +1,113 @@
+<!--
+  A server's settings home (bot site /servers/{guild_id}/configs): a
+  fragment for the "page" template. server_configs.js fills it from
+  GET /v1/bot/servers/{guild_id}: the server, its commands (each links to
+  /servers/{guild_id}/configs/{command}), and its other configurations.
+-->
+<div class="server-configs-page dashboard-container dash-page">
+	<nav class="dash-breadcrumb" aria-label="Breadcrumb">
+		<a href="/servers">
+			<span class="material-symbols-outlined" aria-hidden="true">dns</span>
+			<span>Servers</span>
+		</a>
+		<span class="dash-breadcrumb-sep" aria-hidden="true">/</span>
+		<span class="dash-breadcrumb-current" id="crumbGuild" aria-current="page">Loading…</span>
+	</nav>
+
+	<!-- Hero: the server -->
+	<header class="hero-banner guild-hero">
+		<div class="guild-hero-main">
+			<div id="guildAvatarSlot" class="guild-hero-avatar-slot">
+				<div class="dash-avatar is-large"><span class="dash-avatar-initials">…</span></div>
+			</div>
+			<div class="hero-content">
+				<div class="hero-tag">
+					<span class="material-symbols-outlined" aria-hidden="true">tune</span>
+					<span>Server Settings</span>
+				</div>
+				<h1 class="hero-title guild-hero-name" id="guildName">Loading server…</h1>
+				<div class="guild-hero-id">
+					<span>Server ID</span>
+					<code id="guildId">–</code>
+					<button type="button" class="guild-copy-btn" id="copyGuildId" title="Copy server ID" disabled>
+						<span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+						<span class="dash-sr-only">Copy server ID</span>
+					</button>
+				</div>
+			</div>
+		</div>
+		<a href="/servers" class="btn btn-secondary guild-back-btn">
+			<span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+			<span>All servers</span>
+		</a>
+	</header>
+
+	<!-- Shown instead of the sections when the server cannot be loaded -->
+	<div id="pageError" hidden></div>
+
+	<div id="pageBody">
+		<!-- Quick stats -->
+		<div class="stats-grid guild-stats">
+			<div class="stat-card">
+				<div class="stat-icon-wrapper primary"><span class="material-symbols-outlined" aria-hidden="true">group</span></div>
+				<div class="stat-info">
+					<span class="stat-value" id="statMembers">–</span>
+					<span class="stat-label">Members</span>
+				</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-icon-wrapper secondary"><span class="material-symbols-outlined" aria-hidden="true">tag</span></div>
+				<div class="stat-info">
+					<span class="stat-value" id="statChannels">–</span>
+					<span class="stat-label" id="statChannelsLabel">Channels</span>
+				</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-icon-wrapper success"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span></div>
+				<div class="stat-info">
+					<span class="stat-value" id="statConfigured">–</span>
+					<span class="stat-label">Commands configured</span>
+				</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-icon-wrapper warning"><span class="material-symbols-outlined" aria-hidden="true">palette</span></div>
+				<div class="stat-info">
+					<span class="stat-value guild-theme-value" id="statTheme">–</span>
+					<span class="stat-label">Channel theme</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Commands -->
+		<section class="dashboard-section-panel" aria-labelledby="commandsTitle">
+			<div class="dashboard-section-header">
+				<h2 class="dashboard-section-title" id="commandsTitle">
+					<span class="material-symbols-outlined dash-text-primary" aria-hidden="true">terminal</span>
+					<span>Commands</span>
+				</h2>
+				<span class="dashboard-section-count" id="commandCount">–</span>
+			</div>
+			<div class="commands-toolbar">
+				<div class="search-box commands-search">
+					<span class="material-symbols-outlined" aria-hidden="true">search</span>
+					<label for="commandSearchInput" class="dash-sr-only">Filter commands</label>
+					<input type="search" id="commandSearchInput" class="search-box-input" placeholder="Filter commands..." autocomplete="off" spellcheck="false" maxlength="50">
+				</div>
+				<div class="filter-chips" id="categoryChips" role="group" aria-label="Command category"></div>
+			</div>
+			<div class="commands-grid" id="commandGrid" aria-live="polite"></div>
+		</section>
+
+		<!-- Other configurations -->
+		<section class="dashboard-section-panel" aria-labelledby="featuresTitle">
+			<div class="dashboard-section-header">
+				<h2 class="dashboard-section-title" id="featuresTitle">
+					<span class="material-symbols-outlined dash-text-secondary" aria-hidden="true">settings_suggest</span>
+					<span>Other configurations</span>
+				</h2>
+			</div>
+			<p class="dash-section-hint">Server features that are not commands.</p>
+			<div class="features-grid" id="featureGrid"></div>
+		</section>
+	</div>
+</div>

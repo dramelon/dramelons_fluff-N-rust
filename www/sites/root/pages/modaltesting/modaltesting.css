@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Modal testing page (root site /modaltesting): modaltesting.html only.
+   Ported from the old dashboard's styles/testingpagecanvas.css.
+   Uses the page template's tokens and button system.
+   ========================================================================== */
+
+.modal-testing-container {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	width: 100%;
+}
+
+.test-header {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.test-header-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: rgba(202, 190, 255, 0.1);
+	color: var(--primary);
+	border: 1px solid rgba(202, 190, 255, 0.25);
+	border-radius: 9999px;
+	padding: 0.35rem 0.85rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	width: fit-content;
+}
+
+.test-title {
+	font-size: 1.85rem;
+	font-weight: 700;
+	color: var(--text-main);
+	letter-spacing: -0.02em;
+}
+
+.test-subtitle {
+	font-size: 0.95rem;
+	color: var(--text-muted);
+	max-width: 720px;
+	line-height: 1.6;
+}
+
+.test-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 1.5rem;
+}
+
+.test-card {
+	background: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	border-radius: 14px;
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	transition: border-color 0.2s, transform 0.2s;
+}
+
+.test-card:hover {
+	border-color: rgba(202, 190, 255, 0.3);
+	transform: translateY(-2px);
+}
+
+.test-card-header {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.card-icon {
+	color: var(--primary);
+	font-size: 1.5rem;
+}
+
+.test-card-header h2 {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--text-main);
+}
+
+.test-card-desc {
+	font-size: 0.88rem;
+	color: var(--text-muted);
+	line-height: 1.5;
+}
+
+.test-button-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	margin-top: auto;
+}
+
+/* Result Console Card */
+.result-card {
+	background: #060e20;
+	border: 1px solid var(--border-color);
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.result-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.9rem 1.25rem;
+	background: var(--bg-surface);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.result-title-group {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	color: var(--primary);
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+.result-title-group h2 {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.result-body {
+	padding: 1.25rem;
+	min-height: 120px;
+	max-height: 260px;
+	overflow-y: auto;
+}
+
+.result-body pre {
+	font-family: var(--font-mono), monospace;
+	font-size: 0.88rem;
+	color: #7bd0ff;
+	white-space: pre-wrap;
+	word-break: break-all;
+	margin: 0;
+}
+
+/* Wide card (server responses) spans the whole grid row */
+.test-card-wide {
+	grid-column: 1 / -1;
+}
+
+.inline-code {
+	font-family: var(--font-mono), monospace;
+	font-size: 0.82rem;
+	color: var(--secondary);
+	background: var(--bg-surface-elevated);
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-xs);
+	padding: 0.1rem 0.4rem;
+	word-break: break-word;
+}
+
+/* Standalone dropdown and password input */
+.standalone-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.standalone-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.standalone-label {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--text-muted);
+}
+
+/* Custom switch rows: label on the left, switch on the right, like the
+   dashboard's setting rows */
+.switch-rows {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+.switch-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 1rem;
+	background: var(--bg-surface-elevated);
+}
+
+.switch-row + .switch-row {
+	border-top: 1px solid var(--border-light);
+}
+
+.switch-row-stacked {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.switch-row-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	min-width: 0;
+}
+
+.switch-row-label {
+	font-weight: 600;
+	color: var(--text-main);
+}
+
+.switch-row-hint {
+	font-size: 0.8rem;
+	color: var(--text-subtle);
+}
+
+.switch-row-control {
+	display: flex;
+	justify-content: flex-end;
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.switch-width-label {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+.switch-width-label input {
+	flex: 1;
+	max-width: 320px;
+	accent-color: var(--primary);
+}
+
+.switch-width-box {
+	max-width: 100%;
+	padding: 0.5rem;
+	border: 1px dashed var(--border-color);
+	border-radius: var(--radius-sm);
+	box-sizing: border-box;
+}
+
+/* Server answer shown inside a modal (built by modaltesting.js) */
+.server-response {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.server-response-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	width: fit-content;
+	font-family: var(--font-mono), monospace;
+	font-size: 0.8rem;
+	font-weight: 700;
+	padding: 0.2rem 0.6rem;
+	border-radius: var(--radius-full);
+	border: 1px solid var(--border-color);
+}
+
+.server-response-status.ok {
+	color: var(--success);
+	border-color: var(--success-border);
+	background: var(--success-container);
+}
+
+.server-response-status.failed {
+	color: var(--danger);
+	border-color: var(--danger-border);
+	background: var(--danger-container);
+}
+
+.server-response pre {
+	font-family: var(--font-mono), monospace;
+	font-size: 0.8rem;
+	color: #7bd0ff;
+	background: #060e20;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	padding: 0.75rem;
+	max-height: 220px;
+	overflow: auto;
+	white-space: pre-wrap;
+	word-break: break-all;
+	margin: 0;
+}
+
+@media (max-width: 768px) {
+	.test-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.test-title {
+		font-size: 1.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.test-card,
+	.test-card:hover {
+		transition: none;
+		transform: none;
+	}
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Fluffingiously Dragooon</title>
+	<!-- Google Fonts & Material Symbols -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+	<!-- Stylesheets (the parts' and the page's own are added after these) -->
+	<link rel="stylesheet" href="/styles/root.css">
+	<link rel="stylesheet" href="/styles/components.css">
+</head>
+<body class="app-body">
+	<!--
+	  Each "SLOT name" comment below is replaced by
+	  www/shared/template/<name>/<name>.html when the page uses that part
+	  ("template_parts" in routes.json), and removed when it doesn't.
+	-->
+
+	<!-- Loading Screen Overlay -->
+	<div id="loadingOverlay" class="loading-overlay">
+		<div class="spinner"></div>
+		<div class="loading-text" id="loadingMessage">Connecting to bot status...</div>
+	</div>
+
+	<!-- Profile Modal Settings Dialog (wired up by pagetemplate.js) -->
+	<div id="profileModal" class="modal-overlay">
+		<div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+			<div class="modal-header">
+				<h3 id="profileModalTitle">Profile Settings</h3>
+				<span class="close-btn" id="profileModalClose" role="button" tabindex="0" aria-label="Close">&times;</span>
+			</div>
+			<div class="modal-body">
+				<div class="profile-preview">
+					<img id="modalAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+					<div class="profile-preview-info">
+						<h4 id="modalUsername">Username</h4>
+						<p id="modalRankText" class="modal-rank-soft-text"></p>
+					</div>
+				</div>
+				<!-- Custom Dropdown Rank Selector (CustomModal.createDropdown) -->
+				<div class="form-group">
+					<label for="rankSelect" class="form-label">Choose Display Rank</label>
+					<div id="modalRankDropdown"></div>
+					<input type="hidden" id="rankSelect" value="">
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" id="profileModalCancel">Cancel</button>
+				<button type="button" class="btn btn-primary" id="profileModalSave">Save Changes</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Sidebar Component -->
+	<!-- SLOT sidebar -->
+
+	<!-- Main Wrapper (Topbar + Workspace + Footer) -->
+	<div class="main-wrapper">
+		<!-- Top Navigation Bar Component -->
+		<!-- SLOT topnavbar -->
+
+		<!-- Main Workspace Area: the page's own HTML goes here -->
+		<main class="main-workspace" id="mainContent">
+			<!-- PAGE_CONTENT -->
+		</main>
+
+		<!-- Footer Component -->
+		<!-- SLOT footer -->
+	</div>
+
+	<!-- Core Component Controller. The server adds after it: the modal (on every
+	     page), then the parts' scripts, then the page's. -->
+	<script src="/scripts/pagetemplate.js"></script>
+</body>
+</html>

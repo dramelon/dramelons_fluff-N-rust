@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Footer (Stitch Obsidian theme)
+   Ported from the old dashboard styles/components.css.
+   Uses the tokens from the page template's components.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   6. Sticky Flexbox Footer
+   ========================================================================== */
+footer.site-footer {
+	background-color: var(--bg-canvas);
+	border-top: 1px solid var(--border-color);
+	padding: 1.25rem 2.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 0.85rem;
+	color: var(--text-muted);
+	flex-shrink: 0;
+	box-sizing: border-box;
+}
+
+.footer-links {
+	display: flex;
+	gap: 1.25rem;
+	list-style: none;
+}
+
+.footer-links a {
+	color: var(--text-muted);
+	text-decoration: none;
+	transition: color var(--transition-base);
+}
+
+.footer-links a:hover {
+	color: var(--primary);
+}
+
+@media (max-width: 768px) {
+	footer.site-footer {
+		padding: 1.25rem 1rem;
+		flex-direction: column;
+		gap: 0.75rem;
+		text-align: center;
+	}
+}

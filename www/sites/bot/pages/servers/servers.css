@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Server list (bot site /servers): servers.html only.
+   Based on the old dashboard's styles/my_server.css; shared pieces
+   (avatars, chips, pager, skeletons) are in sites/bot/styles/style.css.
+   ========================================================================== */
+
+/* Bot status pill in the hero */
+.servers-bot-pill {
+	gap: 0.55rem;
+}
+
+.servers-bot-dot {
+	width: 9px;
+	height: 9px;
+	border-radius: var(--radius-full);
+	background: var(--text-subtle);
+	flex-shrink: 0;
+}
+
+.servers-bot-pill[data-state="online"] .servers-bot-dot {
+	background: var(--status-online);
+	box-shadow: 0 0 0 3px rgba(var(--color-success-rgb), 0.2);
+}
+
+.servers-bot-pill[data-state="offline"] .servers-bot-dot {
+	background: var(--status-error);
+}
+
+/* Search toolbar */
+.servers-toolbar {
+	align-items: center;
+}
+
+.servers-search {
+	max-width: 560px;
+}
+
+.servers-search .search-box-input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.servers-search-clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: none;
+	border: none;
+	padding: 0.15rem;
+	border-radius: var(--radius-xs);
+	color: var(--text-subtle);
+	cursor: pointer;
+}
+
+.servers-search-clear:hover,
+.servers-search-clear:focus-visible {
+	color: var(--primary);
+	background: var(--primary-container);
+}
+
+.servers-search-clear .material-symbols-outlined {
+	font-size: 1.1rem;
+}
+
+.servers-result-count {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+.servers-section-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+/* Server cards */
+.servers-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 1rem;
+}
+
+.server-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.95rem;
+	padding: 1.1rem 1.2rem;
+	border-radius: var(--radius-md);
+	background: var(--bg-surface-elevated);
+	border: 1px solid var(--border-light);
+	color: inherit;
+	text-decoration: none;
+	overflow: hidden;
+	transition: transform var(--transition-smooth), border-color var(--transition-base), background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.server-card::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 2px;
+	background: linear-gradient(90deg, transparent, var(--border-highlight), transparent);
+	opacity: 0;
+	transition: opacity var(--transition-slow);
+}
+
+a.server-card:hover,
+a.server-card:focus-visible {
+	transform: translateY(-2px);
+	border-color: var(--border-highlight);
+	background: var(--bg-surface-variant);
+	box-shadow: 0 8px 24px -4px rgba(var(--color-black-rgb), 0.35), 0 0 16px -2px rgba(var(--color-primary-rgb), 0.08);
+	outline: none;
+}
+
+a.server-card:hover::before,
+a.server-card:focus-visible::before {
+	opacity: 1;
+}
+
+a.server-card:focus-visible {
+	box-shadow: 0 0 0 2px var(--primary);
+}
+
+.server-card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	min-width: 0;
+	flex: 1;
+}
+
+.server-card-name {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--text-main);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.server-card-meta {
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--text-subtle);
+}
+
+.server-card-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-top: 0.15rem;
+}
+
+.server-card-arrow {
+	color: var(--text-subtle);
+	transition: transform var(--transition-base), color var(--transition-base);
+}
+
+a.server-card:hover .server-card-arrow,
+a.server-card:focus-visible .server-card-arrow {
+	color: var(--primary);
+	transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+	.servers-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.servers-search {
+		max-width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	a.server-card:hover,
+	a.server-card:focus-visible,
+	a.server-card:hover .server-card-arrow {
+		transform: none;
+	}
+}

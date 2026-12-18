@@ -1,0 +1,889 @@
+/* ==========================================================================
+   CustomModal: dialogs, prompts, dropdowns, password inputs, switches, and
+   toasts
+   (www/shared/template/modal/). Loaded on every page, including pages with
+   their own look (about me, editor), so it stays self-contained:
+   - the Stitch Obsidian tokens are set on the modal's own elements, not on
+     :root, so a page's tokens with the same names are untouched;
+   - button rules are scoped to .custom-modal-footer, so a page's .btn-primary
+     or .btn-secondary can't restyle the modal's buttons.
+   Ported from the old dashboard styles/components.css (sections 8, 9, 11).
+   ========================================================================== */
+
+/* Tokens (same values as the page template's components.css) */
+.custom-modal-backdrop,
+.custom-modal-root,
+.custom-dropdown-container,
+.custom-modal-password-container,
+.custom-switch {
+	/* Base Color Channels (RGB Triplets for dynamic rgba opacity variants) */
+	--color-canvas-rgb: 11, 19, 38;               /* #0b1326 - Deep Canvas Background */
+	--color-surface-rgb: 23, 31, 51;              /* #171f33 - Surface L1 */
+	--color-surface-elevated-rgb: 34, 42, 61;     /* #222a3d - Surface L2 */
+	--color-surface-variant-rgb: 45, 52, 73;      /* #2d3449 - Surface L3 / Hover */
+	--color-backdrop-rgb: 6, 14, 32;              /* #060e20 - Modal Backdrops */
+	--color-border-rgb: 72, 69, 85;               /* #484555 - Outline / Borders */
+
+	--color-primary-rgb: 202, 190, 255;           /* #cabeff - Primary Violet Accent */
+	--color-primary-hover-rgb: 148, 125, 255;     /* #947dff - Violet Active / Hover */
+	--color-on-primary-rgb: 49, 0, 154;           /* #31009a - Contrast Text On Primary */
+
+	--color-secondary-rgb: 123, 208, 255;         /* #7bd0ff - Secondary Cyan Accent */
+	--color-info-rgb: 123, 208, 255;              /* #7bd0ff - Informational Accent */
+	--color-success-rgb: 16, 185, 129;            /* #10b981 - Success Emerald */
+	--color-warning-rgb: 238, 194, 0;             /* #eec200 - Warning Amber */
+	--color-warning-hover-rgb: 255, 224, 131;     /* #ffe083 */
+	--color-on-warning-rgb: 60, 47, 0;            /* #3c2f00 */
+	--color-danger-rgb: 255, 180, 171;            /* #ffb4ab - Danger / Error Coral */
+	--color-danger-hover-rgb: 255, 140, 128;      /* #ff8c80 */
+	--color-on-danger-rgb: 105, 0, 5;             /* #690005 */
+	--color-error-rgb: 255, 180, 171;             /* Semantic alias for danger */
+
+	--color-text-main-rgb: 218, 226, 253;         /* #dae2fd */
+	--color-text-muted-rgb: 201, 196, 216;        /* #c9c4d8 */
+	--color-text-subtle-rgb: 147, 142, 161;       /* #938ea1 */
+	--color-white-rgb: 255, 255, 255;
+	--color-black-rgb: 0, 0, 0;
+
+	--color-discord-rgb: 88, 101, 242;            /* #5865f2 - Discord Brand */
+	--color-discord-hover-rgb: 71, 82, 196;       /* #4752c4 */
+
+	/* Semantic Background Tokens */
+	--bg-canvas: rgb(var(--color-canvas-rgb));
+	--bg-surface: rgb(var(--color-surface-rgb));
+	--bg-surface-elevated: rgb(var(--color-surface-elevated-rgb));
+	--bg-surface-variant: rgb(var(--color-surface-variant-rgb));
+	--bg-backdrop: rgba(var(--color-backdrop-rgb), 0.85);
+
+	/* Semantic Border Tokens */
+	--border-color: rgb(var(--color-border-rgb));
+	--border-light: rgba(var(--color-border-rgb), 0.4);
+	--border-highlight: rgba(var(--color-primary-rgb), 0.25);
+
+	/* Semantic Accent & Brand Tokens */
+	--primary: rgb(var(--color-primary-rgb));
+	--primary-hover: rgb(var(--color-primary-hover-rgb));
+	--primary-container: rgba(var(--color-primary-rgb), 0.1);
+	--primary-border: rgba(var(--color-primary-rgb), 0.25);
+	--on-primary: rgb(var(--color-on-primary-rgb));
+
+	--secondary: rgb(var(--color-secondary-rgb));
+	--secondary-hover: rgb(var(--color-secondary-rgb));
+	--secondary-container: rgba(var(--color-secondary-rgb), 0.12);
+	--secondary-border: rgba(var(--color-secondary-rgb), 0.25);
+
+	--brand-discord: rgb(var(--color-discord-rgb));
+	--brand-discord-hover: rgb(var(--color-discord-hover-rgb));
+
+	/* Semantic Status Tokens */
+	--info: rgb(var(--color-info-rgb));
+	--info-container: rgba(var(--color-info-rgb), 0.12);
+	--info-border: rgba(var(--color-info-rgb), 0.3);
+
+	--success: rgb(var(--color-success-rgb));
+	--success-container: rgba(var(--color-success-rgb), 0.12);
+	--success-border: rgba(var(--color-success-rgb), 0.3);
+
+	--warning: rgb(var(--color-warning-rgb));
+	--warning-hover: rgb(var(--color-warning-hover-rgb));
+	--warning-container: rgba(var(--color-warning-rgb), 0.12);
+	--warning-border: rgba(var(--color-warning-rgb), 0.3);
+	--on-warning: rgb(var(--color-on-warning-rgb));
+
+	--danger: rgb(var(--color-danger-rgb));
+	--danger-hover: rgb(var(--color-danger-hover-rgb));
+	--danger-container: rgba(var(--color-danger-rgb), 0.12);
+	--danger-border: rgba(var(--color-danger-rgb), 0.3);
+	--on-danger: rgb(var(--color-on-danger-rgb));
+
+	--error: var(--danger);
+	--error-container: var(--danger-container);
+	--error-border: var(--danger-border);
+
+	--status-online: var(--success);
+	--status-warning: var(--warning);
+	--status-error: var(--danger);
+	--status-inactive: var(--bg-surface-variant);
+
+	/* Semantic Typography Tokens */
+	--text-main: rgb(var(--color-text-main-rgb));
+	--text-muted: rgb(var(--color-text-muted-rgb));
+	--text-subtle: rgb(var(--color-text-subtle-rgb));
+	--text-white: rgb(var(--color-white-rgb));
+
+	--font-main: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
+
+	/* Border Radii */
+	--radius-xs: 4px;
+	--radius-sm: 0.5rem;
+	--radius-md: 0.75rem;
+	--radius-lg: 1rem;
+	--radius-xl: 16px;
+	--radius-full: 9999px;
+
+	/* Elevations & Shadows */
+	--shadow-sm: 0 2px 8px rgba(var(--color-black-rgb), 0.25);
+	--shadow-md: 0 4px 20px rgba(var(--color-black-rgb), 0.35);
+	--shadow-lg: 0 12px 32px rgba(var(--color-black-rgb), 0.5);
+	--shadow-xl: 0 24px 64px rgba(var(--color-black-rgb), 0.65);
+	--shadow-glow-primary: 0 0 12px rgba(var(--color-primary-rgb), 0.35);
+
+	/* Motion & Transitions */
+	--transition-fast: 0.15s ease;
+	--transition-base: 0.2s ease;
+	--transition-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	--transition-slow: 0.3s ease;
+
+	/* Layout Dimensions */
+	--sidebar-width: 280px;
+	--topbar-height: 64px;
+}
+
+.custom-modal-backdrop,
+.custom-modal-root {
+	font-family: var(--font-main);
+	color: var(--text-main);
+}
+
+.custom-modal-backdrop *,
+.custom-modal-backdrop *::before,
+.custom-modal-backdrop *::after,
+.custom-toast-container * {
+	box-sizing: border-box;
+}
+
+/* Dialog buttons */
+.custom-modal-footer .custom-modal-btn {
+	--btn-bg: var(--bg-surface-elevated);
+	--btn-color: var(--text-main);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: var(--bg-surface-variant);
+	--btn-hover-color: var(--primary);
+	--btn-hover-border: var(--primary-border);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	margin: 0;
+	padding: 0.55rem 1.25rem;
+	border-radius: var(--radius-sm);
+	font-family: var(--font-main);
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	background: var(--btn-bg);
+	color: var(--btn-color);
+	border: 1px solid var(--btn-border);
+	box-shadow: none;
+	filter: none;
+	text-decoration: none;
+	user-select: none;
+	transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+}
+
+.custom-modal-footer .custom-modal-btn:hover:not(:disabled) {
+	background: var(--btn-hover-bg);
+	color: var(--btn-hover-color);
+	border-color: var(--btn-hover-border);
+	filter: none;
+	transform: translateY(-1px);
+}
+
+.custom-modal-footer .custom-modal-btn:active:not(:disabled) {
+	transform: translateY(0);
+}
+
+.custom-modal-footer .custom-modal-btn:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.custom-modal-footer .custom-modal-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.custom-modal-footer .custom-modal-btn .material-symbols-outlined {
+	font-size: 1.15rem;
+}
+
+.custom-modal-footer .custom-modal-btn.btn-primary {
+	--btn-bg: var(--primary);
+	--btn-color: var(--on-primary);
+	--btn-border: transparent;
+	--btn-hover-bg: var(--primary-hover);
+	--btn-hover-color: var(--on-primary);
+	--btn-hover-border: transparent;
+}
+
+.custom-modal-footer .custom-modal-btn.btn-secondary {
+	--btn-bg: transparent;
+	--btn-color: var(--text-muted);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: rgba(var(--color-surface-variant-rgb), 0.3);
+	--btn-hover-color: var(--text-main);
+	--btn-hover-border: var(--text-subtle);
+}
+
+.custom-modal-footer .custom-modal-btn.btn-info {
+	--btn-bg: var(--info-container);
+	--btn-color: var(--info);
+	--btn-border: var(--info-border);
+	--btn-hover-bg: rgba(var(--color-info-rgb), 0.25);
+	--btn-hover-color: var(--info);
+	--btn-hover-border: var(--info);
+}
+
+.custom-modal-footer .custom-modal-btn.btn-success {
+	--btn-bg: var(--success-container);
+	--btn-color: var(--success);
+	--btn-border: var(--success-border);
+	--btn-hover-bg: rgba(var(--color-success-rgb), 0.25);
+	--btn-hover-color: var(--success);
+	--btn-hover-border: var(--success);
+}
+
+.custom-modal-footer .custom-modal-btn.btn-warning {
+	--btn-bg: var(--warning);
+	--btn-color: var(--on-warning);
+	--btn-border: transparent;
+	--btn-hover-bg: var(--warning-hover);
+	--btn-hover-color: var(--on-warning);
+	--btn-hover-border: transparent;
+}
+
+.custom-modal-footer .custom-modal-btn.btn-danger {
+	--btn-bg: var(--danger);
+	--btn-color: var(--on-danger);
+	--btn-border: transparent;
+	--btn-hover-bg: var(--danger-hover);
+	--btn-hover-color: var(--on-danger);
+	--btn-hover-border: transparent;
+}
+
+/* ==========================================================================
+   9. CustomModal Universal Interactive Component System
+   Dialogs, Prompts, Standalone Dropdowns & Password Inputs
+   ========================================================================== */
+.custom-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: var(--bg-backdrop);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1.25rem;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.custom-modal-backdrop.active {
+	opacity: 1;
+	visibility: visible;
+}
+
+.custom-modal-container {
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-xl);
+	width: 100%;
+	max-width: 480px;
+	box-shadow: var(--shadow-xl), 0 0 0 1px rgba(var(--color-primary-rgb), 0.05);
+	display: flex;
+	flex-direction: column;
+	overflow: visible;
+	position: relative;
+	transform: scale(0.94) translateY(12px);
+	transition: transform var(--transition-smooth);
+}
+
+.custom-modal-backdrop.active .custom-modal-container {
+	transform: scale(1) translateY(0);
+}
+
+/* Header */
+.custom-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1.25rem 1.5rem;
+	border-bottom: 1px solid var(--border-light);
+	background-color: rgba(var(--color-surface-variant-rgb), 0.15);
+	border-top-left-radius: var(--radius-xl);
+	border-top-right-radius: var(--radius-xl);
+}
+
+.custom-modal-header-left {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+}
+
+.custom-modal-icon-badge {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.custom-modal-icon-badge.info {
+	background: var(--info-container);
+	color: var(--info);
+	border: 1px solid var(--info-border);
+}
+
+.custom-modal-icon-badge.success {
+	background: var(--success-container);
+	color: var(--success);
+	border: 1px solid var(--success-border);
+}
+
+.custom-modal-icon-badge.warning {
+	background: var(--warning-container);
+	color: var(--warning);
+	border: 1px solid var(--warning-border);
+}
+
+.custom-modal-icon-badge.error,
+.custom-modal-icon-badge.danger {
+	background: var(--danger-container);
+	color: var(--danger);
+	border: 1px solid var(--danger-border);
+}
+
+.custom-modal-icon-badge.prompt,
+.custom-modal-icon-badge.input,
+.custom-modal-icon-badge.password {
+	background: var(--primary-container);
+	color: var(--primary);
+	border: 1px solid var(--primary-border);
+}
+
+.custom-modal-title {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--text-main);
+	letter-spacing: -0.01em;
+}
+
+.custom-modal-close-btn {
+	background: transparent;
+	border: none;
+	color: var(--text-muted);
+	cursor: pointer;
+	padding: 6px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: color var(--transition-base), background-color var(--transition-base);
+}
+
+.custom-modal-close-btn:hover {
+	color: var(--text-main);
+	background-color: rgba(var(--color-surface-variant-rgb), 0.5);
+}
+
+/* Modal Body */
+.custom-modal-body {
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	position: relative;
+	overflow: visible;
+}
+
+.custom-modal-message {
+	font-size: 0.95rem;
+	color: var(--text-muted);
+	line-height: 1.6;
+}
+
+.custom-modal-input-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	position: relative;
+	overflow: visible;
+}
+
+.custom-modal-input {
+	width: 100%;
+	background-color: var(--bg-canvas);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	padding: 0.65rem 1rem;
+	color: var(--text-main);
+	font-family: var(--font-main);
+	font-size: 0.95rem;
+	outline: none;
+	box-sizing: border-box;
+	transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.custom-modal-input:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.15);
+}
+
+.custom-modal-input::placeholder {
+	color: var(--text-subtle);
+}
+
+.custom-modal-textarea {
+	resize: vertical;
+	min-height: 90px;
+	line-height: 1.5;
+}
+
+/* Password Input Container with Temporary Reveal Toggle */
+.custom-modal-password-container {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 100%;
+}
+
+.custom-modal-password-container .password-input {
+	padding-right: 2.75rem;
+	letter-spacing: 0.05em;
+	font-family: var(--font-mono), var(--font-main);
+}
+
+.custom-modal-password-toggle {
+	position: absolute;
+	right: 0.5rem;
+	background: none;
+	border: none;
+	color: var(--text-subtle);
+	cursor: pointer;
+	padding: 4px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: color var(--transition-base);
+}
+
+.custom-modal-password-toggle:hover {
+	color: var(--primary);
+}
+
+/* Custom Dropdown (Single & Multi-Select) */
+.custom-dropdown-container {
+	position: relative;
+	width: 100%;
+	user-select: none;
+	z-index: 100;
+}
+
+.custom-dropdown-trigger {
+	min-height: 42px;
+	background-color: var(--bg-canvas);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	padding: 0.45rem 0.85rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.custom-dropdown-trigger:focus,
+.custom-dropdown-container.open .custom-dropdown-trigger {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.15);
+}
+
+.custom-dropdown-selected-display {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	align-items: center;
+	flex: 1;
+	font-size: 0.9rem;
+	color: var(--text-main);
+}
+
+.custom-dropdown-placeholder {
+	color: var(--text-subtle);
+}
+
+.custom-dropdown-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	background: var(--primary-container);
+	color: var(--primary);
+	border: 1px solid rgba(var(--color-primary-rgb), 0.3);
+	border-radius: 6px;
+	padding: 0.2rem 0.5rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.chip-remove {
+	font-size: 0.95rem;
+	cursor: pointer;
+	opacity: 0.7;
+	transition: opacity 0.15s;
+}
+
+.chip-remove:hover {
+	opacity: 1;
+	color: var(--status-error);
+}
+
+.custom-dropdown-chevron {
+	color: var(--text-subtle);
+	font-size: 1.25rem;
+	transition: transform var(--transition-base);
+}
+
+.custom-dropdown-container.open .custom-dropdown-chevron {
+	transform: rotate(180deg);
+}
+
+.custom-dropdown-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	right: 0;
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	border-radius: 10px;
+	box-shadow: 0 20px 50px rgba(var(--color-black-rgb), 0.75), 0 0 0 1px rgba(var(--color-primary-rgb), 0.15);
+	z-index: 10500;
+	max-height: 250px;
+	display: none;
+	flex-direction: column;
+	padding: 0.4rem;
+	box-sizing: border-box;
+}
+
+.custom-dropdown-container.open .custom-dropdown-menu {
+	display: flex;
+}
+
+/* Open upwards if near bottom */
+.custom-dropdown-container.open-up .custom-dropdown-menu {
+	top: auto;
+	bottom: calc(100% + 6px);
+}
+
+.custom-dropdown-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 0.3rem;
+	border-bottom: 1px solid var(--border-light);
+	margin-bottom: 0.3rem;
+	flex-shrink: 0;
+}
+
+.custom-dropdown-search .search-icon {
+	position: absolute;
+	left: 0.75rem;
+	font-size: 1.1rem;
+	color: var(--text-subtle);
+}
+
+.custom-dropdown-search-input {
+	width: 100%;
+	background: var(--bg-canvas);
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	padding: 0.35rem 0.6rem 0.35rem 2rem;
+	color: var(--text-main);
+	font-size: 0.85rem;
+	outline: none;
+	box-sizing: border-box;
+}
+
+.custom-dropdown-options-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	max-height: 190px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(var(--color-primary-rgb), 0.25) transparent;
+}
+
+.custom-dropdown-options-list::-webkit-scrollbar {
+	width: 6px;
+}
+
+.custom-dropdown-options-list::-webkit-scrollbar-track {
+	background: rgba(var(--color-canvas-rgb), 0.4);
+	border-radius: var(--radius-xs);
+}
+
+.custom-dropdown-options-list::-webkit-scrollbar-thumb {
+	background: rgba(var(--color-primary-rgb), 0.25);
+	border-radius: var(--radius-xs);
+}
+
+.custom-dropdown-options-list::-webkit-scrollbar-thumb:hover {
+	background: rgba(var(--color-primary-rgb), 0.45);
+}
+
+.custom-dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.55rem 0.75rem;
+	border-radius: 6px;
+	font-size: 0.9rem;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.custom-dropdown-item:hover {
+	background-color: var(--bg-surface-variant);
+	color: var(--text-main);
+}
+
+.custom-dropdown-item.selected {
+	background-color: var(--primary-container);
+	color: var(--primary);
+	font-weight: 600;
+}
+
+.custom-dropdown-item .item-checkbox,
+.custom-dropdown-item .item-check {
+	font-size: 1.15rem;
+	margin-left: auto;
+}
+
+.custom-dropdown-item .item-checkbox {
+	margin-left: 0;
+	color: var(--primary);
+}
+
+.custom-modal-error-msg {
+	margin-top: 0.5rem;
+	font-size: 0.82rem;
+	color: var(--status-error);
+	background: rgba(var(--color-danger-rgb), 0.08);
+	border: 1px solid rgba(var(--color-danger-rgb), 0.2);
+	border-radius: 6px;
+	padding: 0.4rem 0.75rem;
+}
+
+/* Modal Footer */
+.custom-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem 1.5rem;
+	border-top: 1px solid var(--border-light);
+	background-color: rgba(var(--color-canvas-rgb), 0.4);
+	border-bottom-left-radius: var(--radius-xl);
+	border-bottom-right-radius: var(--radius-xl);
+}
+
+/* ==========================================================================
+   11. Universal Toast Notifications
+   ========================================================================== */
+.custom-toast-container {
+	position: fixed;
+	top: 1.5rem;
+	right: 1.5rem;
+	z-index: 11000;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	pointer-events: none;
+}
+
+.custom-toast {
+	pointer-events: auto;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	background: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	border-radius: 10px;
+	padding: 0.75rem 1.25rem;
+	color: var(--text-main);
+	font-size: 0.88rem;
+	font-weight: 500;
+	box-shadow: 0 10px 30px rgba(var(--color-black-rgb), 0.4);
+	opacity: 0;
+	transform: translateY(-12px);
+	transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+	min-width: 260px;
+	max-width: 420px;
+}
+
+.custom-toast.active {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.custom-toast.info {
+	border-left: 4px solid var(--secondary);
+}
+
+.custom-toast.success {
+	border-left: 4px solid var(--status-online);
+}
+
+.custom-toast.warning {
+	border-left: 4px solid var(--status-warning);
+}
+
+.custom-toast.error {
+	border-left: 4px solid var(--status-error);
+}
+
+
+/* Switch (createSwitch): equal segments, a thumb under the chosen one */
+.custom-switch-host {
+	min-width: 0;
+}
+
+.custom-switch {
+	--switch-pad: 3px;
+	position: relative;
+	display: inline-grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	align-items: stretch;
+	min-height: 38px;
+	padding: var(--switch-pad);
+	box-sizing: border-box;
+	background-color: var(--bg-canvas);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-full);
+	font-family: var(--font-main);
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--text-muted);
+	cursor: pointer;
+	user-select: none;
+	vertical-align: middle;
+	transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.custom-switch.is-compact {
+	min-height: 30px;
+	font-size: 0.78rem;
+}
+
+.custom-switch:focus-visible,
+.custom-switch .custom-switch-option:focus-visible {
+	outline: none;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.25);
+}
+
+.custom-switch-thumb {
+	position: absolute;
+	top: var(--switch-pad);
+	bottom: var(--switch-pad);
+	left: var(--switch-pad);
+	width: calc((100% - 2 * var(--switch-pad)) / var(--switch-count, 2));
+	transform: translateX(calc(100% * var(--switch-index, 0)));
+	border-radius: var(--radius-full);
+	background-color: var(--bg-surface-variant);
+	box-shadow: var(--shadow-sm);
+	transition: transform var(--transition-smooth), background-color var(--transition-base);
+}
+
+.custom-switch.is-multi .custom-switch-thumb,
+.custom-switch.is-binary.is-on .custom-switch-thumb {
+	background-color: var(--primary);
+}
+
+.custom-switch-option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 0.95rem;
+	white-space: nowrap;
+	text-align: center;
+	border-radius: var(--radius-full);
+	transition: color var(--transition-base);
+}
+
+.custom-switch.is-compact .custom-switch-option {
+	padding: 0 0.7rem;
+}
+
+.custom-switch-option:hover {
+	color: var(--text-main);
+}
+
+.custom-switch-option.is-selected {
+	color: var(--text-main);
+}
+
+.custom-switch.is-multi .custom-switch-option.is-selected,
+.custom-switch.is-binary.is-on .custom-switch-option.is-selected {
+	color: var(--on-primary);
+}
+
+.custom-switch.is-disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.custom-switch.is-disabled .custom-switch-option:hover:not(.is-selected) {
+	color: var(--text-muted);
+}
+
+/* Off-screen copy used to measure the width the switch needs */
+.custom-switch.is-measuring {
+	position: absolute;
+	visibility: hidden;
+	pointer-events: none;
+	width: max-content;
+	left: -10000px;
+	top: 0;
+}
+
+.custom-switch-dropdown {
+	width: 100%;
+}
+
+.custom-dropdown-trigger.is-disabled {
+	pointer-events: none;
+	opacity: 0.5;
+}
+
+/* Reduced motion: no zoom or slide, just appear */
+@media (prefers-reduced-motion: reduce) {
+	.custom-modal-backdrop,
+	.custom-modal-container,
+	.custom-toast,
+	.custom-modal-footer .custom-modal-btn,
+	.custom-switch-thumb {
+		transition: none;
+	}
+
+	.custom-modal-container,
+	.custom-modal-backdrop.active .custom-modal-container,
+	.custom-toast,
+	.custom-modal-footer .custom-modal-btn:hover:not(:disabled) {
+		transform: none;
+	}
+}

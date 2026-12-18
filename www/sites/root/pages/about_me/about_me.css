@@ -1,0 +1,641 @@
+/* ==========================================================================
+   about_me page: profile popout, entrance intro, scroll reveal.
+   Loaded after style.css. The popout's look and colours come from the
+   owner's Discord profile popout (raw_flies/profile.html); the live theme
+   colours are set on #profileCard by about_me.js.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero layout: fixed-width popout on the left, widgets on the right
+   -------------------------------------------------------------------------- */
+.ethereal-hero-grid {
+	grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+	gap: 3rem;
+	/* Room for the dragon frame above the card */
+	padding-top: 5.5rem;
+}
+
+.hero-side {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	min-width: 0;
+}
+
+@media (max-width: 992px) {
+	.ethereal-hero-grid {
+		grid-template-columns: minmax(0, 1fr);
+		padding-top: 4.5rem;
+	}
+
+	.profile-popout {
+		justify-self: center;
+		max-width: 380px;
+		/* Room for the tail below the card */
+		margin-bottom: 2.5rem;
+	}
+}
+
+#aboutMeSection,
+#socials,
+#expertise {
+	scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Profile popout
+   Geometry follows Discord's 300px-wide popout: 1 unit = card width / 300,
+   so the card and its frame scale together.
+   -------------------------------------------------------------------------- */
+.profile-popout {
+	/* Theme defaults; replaced by the profile's theme colours at runtime */
+	--pf-primary: hsla(11, 100%, 60.8%, 1);
+	--pf-secondary: hsla(95, 100%, 50%, 1);
+	--pf-overlay: #ffffff99;
+	--pf-button: hsla(0, 100%, 27.5%, 1);
+	--pf-text: rgb(46, 12, 2);
+	--pf-text-soft: rgba(46, 12, 2, 0.72);
+	--pf-line: rgba(46, 12, 2, 0.12);
+	--u: calc(100cqw / 300);
+
+	position: relative;
+	width: 100%;
+	container-type: inline-size;
+	isolation: isolate;
+	color: var(--pf-text);
+	font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.profile-popout [hidden] {
+	display: none !important;
+}
+
+.profile-popout a:focus-visible {
+	outline: 2px solid var(--pf-button);
+	outline-offset: 2px;
+}
+
+/* Dragon frame: the art is 1312 wide for a 1200-wide card, overflowing
+   56 left/right, 304 above and 178 below. Back layers sit behind the card,
+   front layers (head, claws, tail) in front of it. */
+.pf-frame {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.pf-frame-back {
+	z-index: 0;
+}
+
+.pf-frame-front {
+	z-index: 2;
+}
+
+.pf-frame img {
+	position: absolute;
+	left: calc(-56 / 1200 * 100cqw);
+	width: calc(1312 / 1200 * 100cqw);
+	max-width: none;
+	height: auto;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.pf-frame-top {
+	top: calc(-304 / 1200 * 100cqw);
+}
+
+.pf-frame-bottom {
+	bottom: calc(-178 / 1200 * 100cqw);
+}
+
+/* Card: a thin gradient border around an overlay-tinted gradient */
+.pf-shell {
+	position: relative;
+	z-index: 1;
+	padding: max(2px, calc(1.5 * var(--u)));
+	border-radius: calc(9 * var(--u));
+	background: linear-gradient(var(--pf-primary), var(--pf-secondary));
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.pf-inner {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: calc(9 * var(--u) - 2px);
+	background:
+		linear-gradient(var(--pf-overlay), var(--pf-overlay)),
+		linear-gradient(var(--pf-primary), var(--pf-secondary));
+}
+
+/* Banner, avatar, status and custom status */
+.pf-header {
+	position: relative;
+	height: calc(150 * var(--u));
+	flex-shrink: 0;
+}
+
+.pf-banner {
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: calc(105 * var(--u));
+	background-color: rgb(255, 91, 55);
+	background-size: cover;
+	background-position: center;
+	/* Round cutout around the avatar, as on Discord */
+	-webkit-mask: radial-gradient(circle calc(46 * var(--u)) at calc(54 * var(--u)) calc(100% - 6 * var(--u)), transparent 98%, #000 100%);
+	mask: radial-gradient(circle calc(46 * var(--u)) at calc(54 * var(--u)) calc(100% - 6 * var(--u)), transparent 98%, #000 100%);
+}
+
+.pf-more {
+	position: absolute;
+	top: calc(10 * var(--u));
+	right: calc(10 * var(--u));
+	width: calc(30 * var(--u));
+	height: calc(30 * var(--u));
+	min-width: 28px;
+	min-height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.45);
+	color: #fff;
+	transition: background 0.2s;
+}
+
+.pf-more:hover {
+	background: rgba(0, 0, 0, 0.65);
+}
+
+.pf-avatar {
+	position: absolute;
+	left: calc(14 * var(--u));
+	top: calc(59 * var(--u));
+	width: calc(80 * var(--u));
+	height: calc(80 * var(--u));
+}
+
+.pf-avatar-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+	background: rgba(255, 255, 255, 0.4);
+}
+
+.pf-avatar-deco {
+	position: absolute;
+	left: calc(-8 * var(--u));
+	top: calc(-8 * var(--u));
+	width: calc(96 * var(--u));
+	height: calc(96 * var(--u));
+	pointer-events: none;
+}
+
+.pf-status {
+	position: absolute;
+	z-index: 1;
+	left: calc(60 * var(--u));
+	top: calc(60 * var(--u));
+	width: calc(16 * var(--u));
+	height: calc(16 * var(--u));
+	border-radius: 50%;
+	background: #80848e;
+	box-shadow: 0 0 0 calc(5 * var(--u)) color-mix(in srgb, var(--pf-primary) 20%, #fff);
+	transition: background-color 0.3s;
+}
+
+.pf-status.online,
+.pf-status-dot.online { background-color: #45a366; }
+.pf-status.idle,
+.pf-status-dot.idle { background-color: #f0b232; }
+.pf-status.dnd,
+.pf-status-dot.dnd { background-color: #f23f43; }
+.pf-status.offline,
+.pf-status-dot.offline { background-color: #80848e; }
+
+/* Thought bubble beside the avatar */
+.pf-custom-status {
+	position: absolute;
+	left: calc(104 * var(--u));
+	top: calc(94 * var(--u));
+	max-width: calc(180 * var(--u));
+	min-height: calc(48 * var(--u));
+	padding: calc(8 * var(--u)) calc(12 * var(--u));
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: #f3fbea;
+	color: var(--pf-text);
+	border-radius: calc(14 * var(--u));
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+	font-size: 0.88rem;
+	font-weight: 500;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+	animation: popInBubble 0.3s ease-out;
+}
+
+.pf-custom-status::before,
+.pf-custom-status::after {
+	content: '';
+	position: absolute;
+	border-radius: 50%;
+	background: #f3fbea;
+}
+
+.pf-custom-status::before {
+	left: calc(-3 * var(--u));
+	top: calc(-5 * var(--u));
+	width: calc(10 * var(--u));
+	height: calc(10 * var(--u));
+}
+
+.pf-custom-status::after {
+	left: calc(-10 * var(--u));
+	top: calc(-12 * var(--u));
+	width: calc(5 * var(--u));
+	height: calc(5 * var(--u));
+}
+
+.pf-custom-status .status-emoji {
+	width: calc(30 * var(--u));
+	height: calc(30 * var(--u));
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+/* Name, tag row, badges */
+.pf-body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: calc(8 * var(--u)) calc(16 * var(--u)) 0;
+}
+
+.pf-display-name {
+	font-family: 'Kalam', 'Hanken Grotesk', cursive;
+	font-size: 1.65rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #14060a;
+	overflow-wrap: anywhere;
+}
+
+.pf-tag-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 7px;
+	margin-top: 4px;
+	font-size: 0.92rem;
+	color: var(--pf-text);
+}
+
+.pf-dot {
+	display: inline-block;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.7;
+}
+
+.pf-badges {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px 6px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.35);
+	border: 1px solid var(--pf-line);
+}
+
+.pf-badges .discord-badge-icon {
+	width: 22px;
+	height: 22px;
+}
+
+.pf-badge-divider {
+	width: 1px;
+	height: 14px;
+	margin: 0 4px;
+	background: rgba(46, 12, 2, 0.2);
+}
+
+.pf-clan {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.45);
+	font-size: 0.78rem;
+	font-weight: 600;
+}
+
+.pf-clan img {
+	width: 14px;
+	height: 14px;
+	object-fit: contain;
+}
+
+/* Bio preview, clamped to three lines; the full bio is in #aboutMeSection */
+.pf-bio-text {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.pf-bio-text img {
+	width: 1.35em;
+	height: 1.35em;
+	object-fit: contain;
+	vertical-align: -0.3em;
+}
+
+.pf-bio-text a {
+	color: #2952b3;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.pf-bio-more {
+	display: inline-block;
+	margin-top: 10px;
+	font-size: 0.82rem;
+	color: var(--pf-text);
+	text-decoration: none;
+}
+
+.pf-bio-more:hover {
+	text-decoration: underline;
+}
+
+/* Status section */
+.pf-section {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid var(--pf-line);
+}
+
+.pf-section-title {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--pf-text-soft);
+}
+
+.pf-status-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.pf-status-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 9px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.25);
+	color: var(--pf-text-soft);
+	font-size: 0.78rem;
+	font-weight: 500;
+	opacity: 0.6;
+	transition: opacity 0.3s, background-color 0.3s;
+}
+
+.pf-status-pill.active {
+	opacity: 1;
+	font-weight: 700;
+	color: var(--pf-text);
+	background: rgba(255, 255, 255, 0.6);
+	border-color: var(--pf-line);
+}
+
+.pf-status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.pf-status-desc {
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.3);
+	color: var(--pf-text-soft);
+	font-size: 0.84rem;
+	line-height: 1.45;
+}
+
+/* Footer button */
+.pf-footer {
+	padding: calc(12 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+}
+
+.pf-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	padding: 10px 16px;
+	border-radius: 8px;
+	background: var(--pf-button);
+	color: #fff;
+	font-size: 0.98rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: filter 0.2s, transform 0.2s;
+}
+
+.pf-button:hover {
+	filter: brightness(1.15);
+}
+
+.pf-button:active {
+	transform: scale(0.98);
+}
+
+.pf-button .material-symbols-outlined {
+	font-size: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Entrance intro (driven by about_me.js)
+   body.intro          set in the HTML; hides the popout and header
+   body.intro-running  set by the script; turns off the failsafe below
+   body.intro-reveal   set by the script when the popout moves into place
+   If the script never runs, the failsafe shows the page after 6s.
+   -------------------------------------------------------------------------- */
+.intro-loader {
+	position: fixed;
+	inset: 0;
+	z-index: 3000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--bg-primary);
+	color: var(--text-secondary);
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 0.9rem;
+	letter-spacing: 0.3em;
+	animation: intro-failsafe-hide 0.4s ease 6s forwards;
+}
+
+body.intro .profile-popout {
+	opacity: 0;
+}
+
+body.intro:not(.intro-reveal) #navHeader {
+	opacity: 0;
+	transform: translateY(-100%);
+}
+
+body.intro.intro-reveal #navHeader {
+	transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body.intro:not(.intro-running) .profile-popout,
+body.intro:not(.intro-running) #navHeader {
+	animation: intro-failsafe-show 0.6s ease 6s forwards;
+}
+
+body.intro-running .intro-loader {
+	animation: none;
+}
+
+@keyframes intro-failsafe-hide {
+	to {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+@keyframes intro-failsafe-show {
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal: the script adds .reveal-ready to <body>, then .is-revealed
+   to each [data-reveal] element as it scrolls into view. Children of a
+   [data-reveal-group] get a staggered --reveal-delay.
+   -------------------------------------------------------------------------- */
+.reveal-ready [data-reveal] {
+	opacity: 0;
+	transition:
+		opacity 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms),
+		transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal="up"] { transform: translateY(36px); }
+.reveal-ready [data-reveal="left"] { transform: translateX(-48px); }
+.reveal-ready [data-reveal="right"] { transform: translateX(48px); }
+.reveal-ready [data-reveal="zoom"] { transform: translateY(20px) scale(0.92); }
+
+.reveal-ready [data-reveal].is-revealed {
+	opacity: 1;
+	transform: none;
+}
+
+/* Section titles: an accent bar grows in after the title */
+.section-title {
+	position: relative;
+	padding-bottom: 0.5rem;
+}
+
+.section-title::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 3.5rem;
+	height: 3px;
+	border-radius: 3px;
+	background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+	transform-origin: left;
+}
+
+.reveal-ready .section-title[data-reveal]::after {
+	transform: scaleX(0);
+}
+
+.reveal-ready .section-title[data-reveal].is-revealed::after {
+	transform: scaleX(1);
+	transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--reveal-delay, 0ms) + 0.35s);
+}
+
+/* Skill and social icons pop in after their card */
+.reveal-ready [data-reveal] :is(.ethereal-status-icon-wrapper, .ethereal-social-icon) {
+	opacity: 0;
+	transform: scale(0.4) rotate(-25deg);
+}
+
+.reveal-ready [data-reveal].is-revealed :is(.ethereal-status-icon-wrapper, .ethereal-social-icon) {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity 0.5s ease calc(var(--reveal-delay, 0ms) + 0.3s),
+		transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 0.3s);
+}
+
+/* Background orbs drift slowly */
+@media (prefers-reduced-motion: no-preference) {
+	.bg-glowing-orb.primary {
+		animation: orb-drift-a 22s ease-in-out infinite alternate;
+	}
+
+	.bg-glowing-orb.secondary {
+		animation: orb-drift-b 26s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes orb-drift-a {
+	to {
+		transform: translate(12vw, 10vh) scale(1.15);
+	}
+}
+
+@keyframes orb-drift-b {
+	to {
+		transform: translate(-10vw, -12vh) scale(1.1);
+	}
+}
+
+/* No intro or reveal for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+	.intro-loader {
+		display: none;
+	}
+
+	body.intro .profile-popout,
+	body.intro #navHeader {
+		opacity: 1 !important;
+		transform: none !important;
+		animation: none !important;
+	}
+}

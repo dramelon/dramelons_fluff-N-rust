@@ -1,0 +1,7 @@
+{
+    "name": "Bot Dashboard",
+    "subdomain": "bot",
+    "enabled": true,
+    "defaultPage": "/",
+    "authentication": true
+}

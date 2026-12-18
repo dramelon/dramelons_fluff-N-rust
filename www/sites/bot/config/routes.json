@@ -1,0 +1,63 @@
+{
+    "default_page": "/servers",
+    "pages": {
+        "/servers": {
+            "name": "Servers - Fluffingiously Dragooon",
+            "description": "Pick a server to configure the bot, or add the bot to another server.",
+            "icon": "/favicon.svg",
+            "html": "sites/bot/pages/servers/servers.html",
+            "auth": "user",
+            "template": "page",
+            "components": {
+                "css": [
+                    "/styles/style.css",
+                    "/styles/servers.css"
+                ],
+                "controller": [
+                    "/scripts/dashboard.js",
+                    "/scripts/servers.js"
+                ],
+                "include": []
+            }
+        },
+        "/servers/{guild_id}/configs": {
+            "name": "Server Settings - Fluffingiously Dragooon",
+            "description": "The bot's commands and other settings for one server.",
+            "icon": "/favicon.svg",
+            "html": "sites/bot/pages/server_configs/server_configs.html",
+            "auth": "guild_admin",
+            "template": "page",
+            "components": {
+                "css": [
+                    "/styles/style.css",
+                    "/styles/server_configs.css"
+                ],
+                "controller": [
+                    "/scripts/dashboard.js",
+                    "/scripts/server_configs.js"
+                ],
+                "include": []
+            }
+        },
+        "/servers/{guild_id}/configs/{command}": {
+            "name": "Command Settings - Fluffingiously Dragooon",
+            "description": "Settings of one bot command in one server.",
+            "icon": "/favicon.svg",
+            "html": "sites/bot/pages/command_config/command_config.html",
+            "auth": "guild_admin",
+            "template": "page",
+            "components": {
+                "css": [
+                    "/styles/style.css",
+                    "/styles/command_config.css"
+                ],
+                "controller": [
+                    "/scripts/dashboard.js",
+                    "/scripts/emoji_library.js",
+                    "/scripts/command_config.js"
+                ],
+                "include": []
+            }
+        }
+    }
+}

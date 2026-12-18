@@ -1,0 +1,252 @@
+<!--
+  Modal testing page: a fragment for the "page" template (routes.json adds
+  modaltesting.css and modaltesting.js). Ported from the old dashboard's
+  views/temp/modaltesting.html, plus toast, standalone input, switch, and
+  server response tests.
+-->
+<div class="modal-testing-container">
+	<!-- Header Banner -->
+	<div class="test-header">
+		<div class="test-header-badge">
+			<span class="material-symbols-outlined" aria-hidden="true">widgets</span>
+			<span>Interactive Component Lab</span>
+		</div>
+		<h1 class="test-title">Custom Modal Module Testing</h1>
+		<p class="test-subtitle">
+			Test and verify the screen-blocking interactive modal system with alerts, dynamic password reveal, multi-select dropdowns, switches, toasts, Promise return values, and real responses from the server.
+		</p>
+	</div>
+
+	<!-- Main Testing Grid -->
+	<div class="test-grid">
+		<!-- 1. Alert Notifications Card -->
+		<section class="test-card" aria-labelledby="cardAlerts">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">notifications</span>
+				<h2 id="cardAlerts">1. Alert &amp; Notice Modals</h2>
+			</div>
+			<p class="test-card-desc">Single-action focus modals for warnings, errors, and system notifications.</p>
+			<div class="test-button-group">
+				<button type="button" id="btnAlertInfo" class="test-btn btn-info">
+					<span class="material-symbols-outlined" aria-hidden="true">info</span> Info Alert
+				</button>
+				<button type="button" id="btnAlertSuccess" class="test-btn btn-success">
+					<span class="material-symbols-outlined" aria-hidden="true">check_circle</span> Success Alert
+				</button>
+				<button type="button" id="btnAlertWarning" class="test-btn btn-warning">
+					<span class="material-symbols-outlined" aria-hidden="true">warning</span> Warning Alert
+				</button>
+				<button type="button" id="btnAlertError" class="test-btn btn-danger">
+					<span class="material-symbols-outlined" aria-hidden="true">error</span> Error Alert
+				</button>
+			</div>
+		</section>
+
+		<!-- 2. Action Confirmations Card -->
+		<section class="test-card" aria-labelledby="cardConfirms">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">help_center</span>
+				<h2 id="cardConfirms">2. Action Confirmations</h2>
+			</div>
+			<p class="test-card-desc">Multi-button decision prompts returning true/false or custom action IDs.</p>
+			<div class="test-button-group">
+				<button type="button" id="btnConfirmStandard" class="test-btn btn-primary">
+					<span class="material-symbols-outlined" aria-hidden="true">help</span> Standard Confirm
+				</button>
+				<button type="button" id="btnConfirmDanger" class="test-btn btn-danger">
+					<span class="material-symbols-outlined" aria-hidden="true">delete_forever</span> Danger Action
+				</button>
+				<button type="button" id="btnConfirmMultiChoice" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">alt_route</span> 3-Action Choices
+				</button>
+			</div>
+		</section>
+
+		<!-- 3. Text & Number Input Prompts -->
+		<section class="test-card" aria-labelledby="cardInputs">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">edit_square</span>
+				<h2 id="cardInputs">3. Text &amp; Number Inputs</h2>
+			</div>
+			<p class="test-card-desc">Input prompts with live validation, placeholder text, and min/max ranges.</p>
+			<div class="test-button-group">
+				<button type="button" id="btnPromptText" class="test-btn btn-primary">
+					<span class="material-symbols-outlined" aria-hidden="true">badge</span> Text Prompt
+				</button>
+				<button type="button" id="btnPromptNumber" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">pin</span> Number Prompt (1-100)
+				</button>
+				<button type="button" id="btnPromptTextarea" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">notes</span> Textarea Note
+				</button>
+			</div>
+		</section>
+
+		<!-- 4. Dynamic Password & Dropdowns -->
+		<section class="test-card" aria-labelledby="cardPasswords">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">security</span>
+				<h2 id="cardPasswords">4. Dynamic Password &amp; Dropdowns</h2>
+			</div>
+			<p class="test-card-desc">Password showing latest char temporarily before turning into a dot, plus custom dropdowns.</p>
+			<div class="test-button-group">
+				<button type="button" id="btnPromptPassword" class="test-btn btn-primary">
+					<span class="material-symbols-outlined" aria-hidden="true">password</span> Dynamic Password
+				</button>
+				<button type="button" id="btnPromptSingleSelect" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">arrow_drop_down_circle</span> Single Dropdown
+				</button>
+				<button type="button" id="btnPromptMultiSelect" class="test-btn btn-info">
+					<span class="material-symbols-outlined" aria-hidden="true">checklist</span> Multi Dropdown (Chips)
+				</button>
+			</div>
+		</section>
+
+		<!-- 5. Toast Notifications -->
+		<section class="test-card" aria-labelledby="cardToasts">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">campaign</span>
+				<h2 id="cardToasts">5. Toast Notifications</h2>
+			</div>
+			<p class="test-card-desc">Non-blocking messages in the corner that fade out on their own. Several can stack.</p>
+			<div class="test-button-group">
+				<button type="button" id="btnToastInfo" class="test-btn btn-info">
+					<span class="material-symbols-outlined" aria-hidden="true">info</span> Info Toast
+				</button>
+				<button type="button" id="btnToastSuccess" class="test-btn btn-success">
+					<span class="material-symbols-outlined" aria-hidden="true">check_circle</span> Success Toast
+				</button>
+				<button type="button" id="btnToastWarning" class="test-btn btn-warning">
+					<span class="material-symbols-outlined" aria-hidden="true">warning</span> Warning Toast
+				</button>
+				<button type="button" id="btnToastError" class="test-btn btn-danger">
+					<span class="material-symbols-outlined" aria-hidden="true">error</span> Error Toast
+				</button>
+				<button type="button" id="btnToastStack" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">stacks</span> Stack of 3
+				</button>
+			</div>
+		</section>
+
+		<!-- 6. Standalone Components (outside a modal) -->
+		<section class="test-card" aria-labelledby="cardStandalone">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">dashboard_customize</span>
+				<h2 id="cardStandalone">6. Standalone Inputs</h2>
+			</div>
+			<p class="test-card-desc">CustomModal.createDropdown and createPasswordInput mounted straight into the page.</p>
+			<div class="standalone-fields">
+				<div class="standalone-field">
+					<span class="standalone-label" id="standaloneDropdownLabel">Region (dropdown)</span>
+					<div id="standaloneDropdown" aria-labelledby="standaloneDropdownLabel"></div>
+				</div>
+				<div class="standalone-field">
+					<span class="standalone-label" id="standalonePasswordLabel">API key (password input)</span>
+					<div id="standalonePassword" aria-labelledby="standalonePasswordLabel"></div>
+				</div>
+			</div>
+			<div class="test-button-group">
+				<button type="button" id="btnReadStandalone" class="test-btn btn-primary">
+					<span class="material-symbols-outlined" aria-hidden="true">output</span> Read Values
+				</button>
+			</div>
+		</section>
+
+		<!-- 7. Custom Switch -->
+		<section class="test-card test-card-wide" aria-labelledby="cardSwitch">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">toggle_on</span>
+				<h2 id="cardSwitch">7. Custom Switch</h2>
+			</div>
+			<p class="test-card-desc">
+				<code class="inline-code">CustomModal.createSwitch</code>: a two-option switch flips when clicked anywhere; with three or more options, click a segment (or use the arrow keys). A switch with three or more options that is too wide warns in the browser console and becomes a dropdown; drag the width slider to watch it swap and swap back.
+			</p>
+			<div class="switch-rows">
+				<div class="switch-row">
+					<div class="switch-row-text">
+						<span class="switch-row-label" id="switchOnOffLabel">Notifications</span>
+						<span class="switch-row-hint">Two options (Off / On): click either side.</span>
+					</div>
+					<div class="switch-row-control" id="switchOnOff"></div>
+				</div>
+				<div class="switch-row">
+					<div class="switch-row-text">
+						<span class="switch-row-label" id="switchThreeLabel">Theme</span>
+						<span class="switch-row-hint">Three options: click one, or use the arrow keys.</span>
+					</div>
+					<div class="switch-row-control" id="switchThree"></div>
+				</div>
+				<div class="switch-row">
+					<div class="switch-row-text">
+						<span class="switch-row-label" id="switchDisabledLabel">Locked setting</span>
+						<span class="switch-row-hint">Disabled: clicks and keys do nothing.</span>
+					</div>
+					<div class="switch-row-control" id="switchDisabled"></div>
+				</div>
+				<div class="switch-row switch-row-stacked">
+					<div class="switch-row-text">
+						<span class="switch-row-label" id="switchWideLabel">Report period</span>
+						<span class="switch-row-hint">Five long options in a box whose width you choose.</span>
+					</div>
+					<label class="switch-width-label" for="switchWidthRange">
+						Box width: <output id="switchWidthValue" for="switchWidthRange">900px</output>
+						<input type="range" id="switchWidthRange" min="160" max="900" step="10" value="900">
+					</label>
+					<div class="switch-width-box" id="switchWideBox">
+						<div id="switchWide"></div>
+					</div>
+					<span class="switch-row-hint">Showing: <strong id="switchWideMode">switch</strong></span>
+				</div>
+			</div>
+			<div class="test-button-group">
+				<button type="button" id="btnReadSwitches" class="test-btn btn-primary">
+					<span class="material-symbols-outlined" aria-hidden="true">output</span> Read Values
+				</button>
+				<button type="button" id="btnToggleLocked" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">lock_open</span> Lock / Unlock
+				</button>
+			</div>
+		</section>
+
+		<!-- 8. Server Responses -->
+		<section class="test-card test-card-wide" aria-labelledby="cardServer">
+			<div class="test-card-header">
+				<span class="material-symbols-outlined card-icon" aria-hidden="true">dns</span>
+				<h2 id="cardServer">8. Server Responses</h2>
+			</div>
+			<p class="test-card-desc">
+				Sends real requests to <code class="inline-code">POST /v1/root/modaltesting/respond</code> and shows what the server answered: success, errors by status code, a slow answer, and a request the server rejects.
+			</p>
+			<div class="test-button-group">
+				<button type="button" id="btnServerEcho" class="test-btn btn-primary">
+					<span class="material-symbols-outlined" aria-hidden="true">sync_alt</span> Echo a Value
+				</button>
+				<button type="button" id="btnServerStatus" class="test-btn btn-secondary">
+					<span class="material-symbols-outlined" aria-hidden="true">http</span> Pick a Status Code
+				</button>
+				<button type="button" id="btnServerSlow" class="test-btn btn-warning">
+					<span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span> Slow Response (2s)
+				</button>
+				<button type="button" id="btnServerInvalid" class="test-btn btn-danger">
+					<span class="material-symbols-outlined" aria-hidden="true">block</span> Invalid Request
+				</button>
+			</div>
+		</section>
+	</div>
+
+	<!-- Real-Time Modal Response Output Card -->
+	<section class="result-card" aria-labelledby="resultTitle">
+		<div class="result-header">
+			<div class="result-title-group">
+				<span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+				<h2 id="resultTitle">Caller Response Output (Promise Resolution)</h2>
+			</div>
+			<button type="button" id="btnClearLogs" class="btn-clear-logs" title="Clear console output">
+				<span class="material-symbols-outlined" aria-hidden="true">backspace</span> Clear Output
+			</button>
+		</div>
+		<div class="result-body">
+			<pre id="modalResultDisplay" aria-live="polite">// Interact with any modal above to view the returned result here in real time...</pre>
+		</div>
+	</section>
+</div>

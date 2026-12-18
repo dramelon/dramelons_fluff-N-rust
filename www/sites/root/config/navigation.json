@@ -1,0 +1,20 @@
+{
+    "topnavbar": {
+        "search": { "enabled": true, "placeholder": "Search..." },
+        "links": [],
+        "account": true,
+        "notifications": true
+    },
+    "sidebar": {
+        "brand": {
+            "title": "furred.site",
+            "subtitle": "Fluffingiously Dragooon",
+            "href": "/"
+        },
+        "links": [
+            { "label": "About Me", "icon": "person", "href": "/" },
+            { "label": "Modal Testing", "icon": "widgets", "href": "/modaltesting" }
+        ],
+        "account": false
+    }
+}

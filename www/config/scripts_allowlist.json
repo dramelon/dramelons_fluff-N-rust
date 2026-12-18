@@ -1,0 +1,26 @@
+{
+  "root": {
+    "/scripts/about_me.js": "sites/root/pages/about_me/about_me.js",
+    "/scripts/editor.js": "sites/root/pages/editor/editor.js",
+    "/scripts/404.js": "shared/404page/404.js",
+    "/scripts/pagetemplate.js": "shared/template/page/scripts/pagetemplate.js",
+    "/scripts/topnavbar.js": "shared/template/topnavbar/topnavbar.js",
+    "/scripts/sidebar.js": "shared/template/sidebar/sidebar.js",
+    "/scripts/footer.js": "shared/template/footer/footer.js",
+    "/scripts/modal.js": "shared/template/modal/modal.js",
+    "/scripts/modaltesting.js": "sites/root/pages/modaltesting/modaltesting.js"
+  },
+  "bot": {
+    "/scripts/404.js": "shared/404page/404.js",
+    "/scripts/pagetemplate.js": "shared/template/page/scripts/pagetemplate.js",
+    "/scripts/topnavbar.js": "shared/template/topnavbar/topnavbar.js",
+    "/scripts/sidebar.js": "shared/template/sidebar/sidebar.js",
+    "/scripts/footer.js": "shared/template/footer/footer.js",
+    "/scripts/modal.js": "shared/template/modal/modal.js",
+    "/scripts/dashboard.js": "sites/bot/services/dashboard.js",
+    "/scripts/emoji_library.js": "sites/bot/services/emoji_library.js",
+    "/scripts/servers.js": "sites/bot/pages/servers/servers.js",
+    "/scripts/server_configs.js": "sites/bot/pages/server_configs/server_configs.js",
+    "/scripts/command_config.js": "sites/bot/pages/command_config/command_config.js"
+  }
+}

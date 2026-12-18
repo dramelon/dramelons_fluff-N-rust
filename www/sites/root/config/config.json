@@ -1,0 +1,7 @@
+{
+    "name": "Root Dashboard",
+    "subdomain": "",
+    "enabled": true,
+    "defaultPage": "/",
+    "authentication": true
+}

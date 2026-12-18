@@ -1,0 +1,93 @@
+{
+  "internal": {
+    "/favicon.ico": [
+      "GET"
+    ],
+    "/v1/root/presence/owner": [
+      "GET"
+    ],
+    "/v1/root/presence/owner/full": [
+      "GET"
+    ],
+    "/v1/root/about_me/config": [
+      "GET",
+      "POST"
+    ],
+    "/v1/root/about_me/events": [
+      "GET",
+      "POST"
+    ],
+    "/v1/root/about_me/calendar": [
+      "GET"
+    ],
+    "/v1/root/modaltesting/respond": [
+      "POST"
+    ],
+    "/v1/bot/servers": [
+      "GET"
+    ],
+    "/v1/bot/servers/{guild_id}": [
+      "GET"
+    ],
+    "/v1/bot/servers/{guild_id}/configs/{command}": [
+      "GET",
+      "POST"
+    ],
+    "/v1/bot/servers/{guild_id}/configs/theme/apply": [
+      "POST"
+    ],
+    "/v1/bot/servers/{guild_id}/configs/theme/preview": [
+      "GET"
+    ]
+  },
+  "external": {
+    "https://discord.com/api/v10/oauth2/token": [
+      "POST"
+    ],
+    "https://discord.com/api/v10/users/@me": [
+      "GET"
+    ],
+    "https://discord.com/api/v10/users/@me/guilds": [
+      "GET"
+    ],
+    "https://discord.com/api/v10/applications/*/role-connections/metadata": [
+      "PUT",
+      "GET"
+    ],
+    "https://discord.com/api/v10/users/@me/applications/*/role-connection": [
+      "PUT",
+      "GET"
+    ],
+    "https://discord.com/api/v9/applications/*/users/*/identities/*/profile": [
+      "PUT",
+      "GET"
+    ],
+    "https://cdn.discordapp.com/*": [
+      "GET"
+    ],
+    "https://discord.com/assets/*": [
+      "GET"
+    ],
+    "/api/v10/oauth2/token": [
+      "POST"
+    ],
+    "/api/v10/users/@me": [
+      "GET"
+    ],
+    "/api/v10/users/@me/guilds": [
+      "GET"
+    ],
+    "/api/v10/applications/*/role-connections/metadata": [
+      "PUT",
+      "GET"
+    ],
+    "/api/v10/users/@me/applications/*/role-connection": [
+      "PUT",
+      "GET"
+    ],
+    "/api/v9/applications/*/users/*/identities/*/profile": [
+      "PUT",
+      "GET"
+    ]
+  }
+}

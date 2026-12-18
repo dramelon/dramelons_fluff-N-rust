@@ -1,0 +1,28 @@
+{
+  "root": {
+    "/styles/style.css": "sites/root/styles/style.css",
+    "/styles/about_me.css": "sites/root/pages/about_me/about_me.css",
+    "/styles/editor.css": "sites/root/pages/editor/editor.css",
+    "/styles/404.css": "shared/404page/404.css",
+    "/styles/root.css": "shared/template/page/styles/root.css",
+    "/styles/components.css": "shared/template/page/styles/components.css",
+    "/styles/topnavbar.css": "shared/template/topnavbar/topnavbar.css",
+    "/styles/sidebar.css": "shared/template/sidebar/sidebar.css",
+    "/styles/footer.css": "shared/template/footer/footer.css",
+    "/styles/modal.css": "shared/template/modal/modal.css",
+    "/styles/modaltesting.css": "sites/root/pages/modaltesting/modaltesting.css"
+  },
+  "bot": {
+    "/styles/404.css": "shared/404page/404.css",
+    "/styles/root.css": "shared/template/page/styles/root.css",
+    "/styles/components.css": "shared/template/page/styles/components.css",
+    "/styles/topnavbar.css": "shared/template/topnavbar/topnavbar.css",
+    "/styles/sidebar.css": "shared/template/sidebar/sidebar.css",
+    "/styles/footer.css": "shared/template/footer/footer.css",
+    "/styles/modal.css": "shared/template/modal/modal.css",
+    "/styles/style.css": "sites/bot/styles/style.css",
+    "/styles/servers.css": "sites/bot/pages/servers/servers.css",
+    "/styles/server_configs.css": "sites/bot/pages/server_configs/server_configs.css",
+    "/styles/command_config.css": "sites/bot/pages/command_config/command_config.css"
+  }
+}

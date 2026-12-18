@@ -1,0 +1,32 @@
+{
+    "topnavbar": {
+        "search": { "enabled": true, "placeholder": "Search resources..." },
+        "links": [
+            { "label": "Main Site", "icon": "language", "href": "https://furred.site", "external": true },
+            { "label": "Dashboard", "icon": "dashboard", "href": "/dashboard", "primary": true }
+        ],
+        "account": true,
+        "notifications": true
+    },
+    "sidebar": {
+        "brand": {
+            "title": "Fluffingiously",
+            "subtitle": "Discord Bot",
+            "href": "/dashboard",
+            "bot_status": true
+        },
+        "links": [
+            { "label": "Dashboard", "icon": "dashboard", "href": "/dashboard", "active_on": ["/", "/home"] },
+            { "label": "Servers", "icon": "dns", "href": "/servers" },
+            { "label": "My Configuration", "icon": "tune", "href": "/my_config" },
+            { "label": "Log Viewer", "icon": "terminal", "href": "/log_viewer", "auth": "admin" },
+            { "label": "Admin Panel", "icon": "shield", "href": "/admin_panel", "auth": "admin" },
+            { "label": "Bot Database", "icon": "database", "href": "/sillydatabase", "auth": "admin" }
+        ],
+        "account": false,
+        "footer": {
+            "text": "Website:",
+            "link": { "label": "furred.site", "href": "https://furred.site" }
+        }
+    }
+}

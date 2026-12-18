@@ -1,0 +1,61 @@
+{
+    "default_page": "/",
+    "pages": {
+        "/": {
+            "name": "_drameloN's Profile",
+            "description": "A furry-themed website.",
+            "icon": "/favicon.svg",
+            "html": "sites/root/pages/about_me/about_me.html",
+            "auth": "none",
+            "components": {
+                "css": [
+                    "/styles/style.css",
+                    "/styles/about_me.css"
+                ],
+                "controller": [
+                    "/scripts/about_me.js"
+                ],
+                "include": []
+            }
+        },
+        "modaltesting": {
+            "name": "Custom Modal Testing",
+            "description": "Try every CustomModal dialog, toast, and input, and see how modals show real server responses.",
+            "icon": "/favicon.svg",
+            "html": "sites/root/pages/modaltesting/modaltesting.html",
+            "auth": "none",
+            "template": "page",
+            "template_parts": [
+                "topnavbar",
+                "sidebar",
+                "footer"
+            ],
+            "components": {
+                "css": [
+                    "/styles/modaltesting.css"
+                ],
+                "controller": [
+                    "/scripts/modaltesting.js"
+                ],
+                "include": []
+            }
+        },
+        "editor": {
+            "name": "_drameloN's Profile - Editor",
+            "description": "Edit the calendar events and About Me text of the profile page.",
+            "icon": "/favicon.svg",
+            "html": "sites/root/pages/editor/editor.html",
+            "auth": "owner",
+            "components": {
+                "css": [
+                    "/styles/style.css",
+                    "/styles/editor.css"
+                ],
+                "controller": [
+                    "/scripts/editor.js"
+                ],
+                "include": []
+            }
+        }
+    }
+}

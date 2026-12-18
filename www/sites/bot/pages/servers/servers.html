@@ -1,0 +1,93 @@
+<!--
+  Server list (bot site /servers): a fragment for the "page" template.
+  routes.json adds style.css, servers.css, dashboard.js, and servers.js,
+  which fills both sections from GET /v1/bot/servers (50 servers a page).
+  Based on the old dashboard's views/bot/my_server.html.
+-->
+<div class="servers-page dashboard-container dash-page">
+	<!-- Hero Banner -->
+	<header class="hero-banner">
+		<div class="hero-content">
+			<div class="hero-tag">
+				<span class="material-symbols-outlined" aria-hidden="true">dns</span>
+				<span>Server Directory</span>
+			</div>
+			<h1 class="hero-title">
+				<span class="material-symbols-outlined" aria-hidden="true">hub</span>
+				<span>Your Servers</span>
+			</h1>
+			<p class="hero-desc">
+				Pick a server to set up its commands, or add the bot to another server you manage.
+			</p>
+		</div>
+		<div class="hero-status-pill servers-bot-pill" id="botStatusPill" data-state="loading">
+			<span class="servers-bot-dot" aria-hidden="true"></span>
+			<span id="botStatusText">Checking the bot…</span>
+		</div>
+	</header>
+
+	<!-- Shown to local viewers (LOCAL_ACCESS), who see every server -->
+	<div class="dash-notice" id="localNotice" hidden>
+		<span class="material-symbols-outlined" aria-hidden="true">computer</span>
+		<p>
+			<strong>Local access.</strong>
+			You opened the dashboard from this machine, so every server the bot is in is listed, and you can change all of them.
+		</p>
+	</div>
+
+	<!-- Search -->
+	<div class="dashboard-toolbar-panel servers-toolbar">
+		<div class="search-box servers-search">
+			<span class="material-symbols-outlined" aria-hidden="true">search</span>
+			<label for="serverSearchInput" class="dash-sr-only">Search servers by name or ID</label>
+			<input
+				type="search"
+				id="serverSearchInput"
+				class="search-box-input"
+				placeholder="Search by server name or ID..."
+				autocomplete="off"
+				spellcheck="false"
+				maxlength="100"
+			>
+			<button type="button" class="servers-search-clear" id="serverSearchClear" title="Clear search" hidden>
+				<span class="material-symbols-outlined" aria-hidden="true">close</span>
+				<span class="dash-sr-only">Clear search</span>
+			</button>
+		</div>
+		<p class="servers-result-count" id="resultCount" aria-live="polite"></p>
+	</div>
+
+	<!-- Section 1: servers the bot is in -->
+	<section class="dashboard-section-panel" aria-labelledby="managedTitle">
+		<div class="dashboard-section-header">
+			<h2 class="dashboard-section-title" id="managedTitle">
+				<span class="material-symbols-outlined dash-text-primary" aria-hidden="true">verified</span>
+				<span>Ready to configure</span>
+			</h2>
+			<span class="dashboard-section-count" id="managedCount">–</span>
+		</div>
+		<p class="dash-section-hint">Servers the bot is in where you can change its settings.</p>
+		<div class="servers-grid" id="managedGrid" aria-busy="true" aria-live="polite"></div>
+		<nav class="dash-pager" id="managedPager" aria-label="Pages of servers ready to configure" hidden></nav>
+	</section>
+
+	<!-- Section 2: servers the user can add the bot to -->
+	<section class="dashboard-section-panel" aria-labelledby="inviteTitle">
+		<div class="dashboard-section-header">
+			<h2 class="dashboard-section-title" id="inviteTitle">
+				<span class="material-symbols-outlined dash-text-secondary" aria-hidden="true">group_add</span>
+				<span>Add the bot</span>
+			</h2>
+			<div class="servers-section-actions">
+				<span class="dashboard-section-count" id="inviteCount">–</span>
+				<a class="btn-server-action btn-invite" id="inviteAnyLink" target="_blank" rel="noopener noreferrer" hidden>
+					<span class="material-symbols-outlined" aria-hidden="true">add_link</span>
+					<span>Invite to any server</span>
+				</a>
+			</div>
+		</div>
+		<p class="dash-section-hint">Servers where you have Manage Server and the bot isn't in yet.</p>
+		<div class="servers-grid" id="inviteGrid" aria-busy="true" aria-live="polite"></div>
+		<nav class="dash-pager" id="invitePager" aria-label="Pages of servers to add the bot to" hidden></nav>
+	</section>
+</div>

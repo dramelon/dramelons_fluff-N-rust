@@ -1,0 +1,1111 @@
+/* ==========================================================================
+   Fluffingiously Dragooon - Component Design System (Stitch Obsidian Theme)
+   Unified, Token-Driven Component Stylesheet
+   Master template layout, profile modal, buttons, and account widgets.
+   CustomModal dialogs and toasts are styled by template/modal/modal.css.
+   The top navbar, sidebar, and footer have their own stylesheets in
+   www/shared/template/<part>/.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Design Tokens (Single Source of Truth)
+   ========================================================================== */
+:root {
+	/* Base Color Channels (RGB Triplets for dynamic rgba opacity variants) */
+	--color-canvas-rgb: 11, 19, 38;               /* #0b1326 - Deep Canvas Background */
+	--color-surface-rgb: 23, 31, 51;              /* #171f33 - Surface L1 */
+	--color-surface-elevated-rgb: 34, 42, 61;     /* #222a3d - Surface L2 */
+	--color-surface-variant-rgb: 45, 52, 73;      /* #2d3449 - Surface L3 / Hover */
+	--color-backdrop-rgb: 6, 14, 32;              /* #060e20 - Modal Backdrops */
+	--color-border-rgb: 72, 69, 85;               /* #484555 - Outline / Borders */
+
+	--color-primary-rgb: 202, 190, 255;           /* #cabeff - Primary Violet Accent */
+	--color-primary-hover-rgb: 148, 125, 255;     /* #947dff - Violet Active / Hover */
+	--color-on-primary-rgb: 49, 0, 154;           /* #31009a - Contrast Text On Primary */
+
+	--color-secondary-rgb: 123, 208, 255;         /* #7bd0ff - Secondary Cyan Accent */
+	--color-info-rgb: 123, 208, 255;              /* #7bd0ff - Informational Accent */
+	--color-success-rgb: 16, 185, 129;            /* #10b981 - Success Emerald */
+	--color-warning-rgb: 238, 194, 0;             /* #eec200 - Warning Amber */
+	--color-warning-hover-rgb: 255, 224, 131;     /* #ffe083 */
+	--color-on-warning-rgb: 60, 47, 0;            /* #3c2f00 */
+	--color-danger-rgb: 255, 180, 171;            /* #ffb4ab - Danger / Error Coral */
+	--color-danger-hover-rgb: 255, 140, 128;      /* #ff8c80 */
+	--color-on-danger-rgb: 105, 0, 5;             /* #690005 */
+	--color-error-rgb: 255, 180, 171;             /* Semantic alias for danger */
+
+	--color-text-main-rgb: 218, 226, 253;         /* #dae2fd */
+	--color-text-muted-rgb: 201, 196, 216;        /* #c9c4d8 */
+	--color-text-subtle-rgb: 147, 142, 161;       /* #938ea1 */
+	--color-white-rgb: 255, 255, 255;
+	--color-black-rgb: 0, 0, 0;
+
+	--color-discord-rgb: 88, 101, 242;            /* #5865f2 - Discord Brand */
+	--color-discord-hover-rgb: 71, 82, 196;       /* #4752c4 */
+
+	/* Semantic Background Tokens */
+	--bg-canvas: rgb(var(--color-canvas-rgb));
+	--bg-surface: rgb(var(--color-surface-rgb));
+	--bg-surface-elevated: rgb(var(--color-surface-elevated-rgb));
+	--bg-surface-variant: rgb(var(--color-surface-variant-rgb));
+	--bg-backdrop: rgba(var(--color-backdrop-rgb), 0.85);
+
+	/* Semantic Border Tokens */
+	--border-color: rgb(var(--color-border-rgb));
+	--border-light: rgba(var(--color-border-rgb), 0.4);
+	--border-highlight: rgba(var(--color-primary-rgb), 0.25);
+
+	/* Semantic Accent & Brand Tokens */
+	--primary: rgb(var(--color-primary-rgb));
+	--primary-hover: rgb(var(--color-primary-hover-rgb));
+	--primary-container: rgba(var(--color-primary-rgb), 0.1);
+	--primary-border: rgba(var(--color-primary-rgb), 0.25);
+	--on-primary: rgb(var(--color-on-primary-rgb));
+
+	--secondary: rgb(var(--color-secondary-rgb));
+	--secondary-hover: rgb(var(--color-secondary-rgb));
+	--secondary-container: rgba(var(--color-secondary-rgb), 0.12);
+	--secondary-border: rgba(var(--color-secondary-rgb), 0.25);
+
+	--brand-discord: rgb(var(--color-discord-rgb));
+	--brand-discord-hover: rgb(var(--color-discord-hover-rgb));
+
+	/* Semantic Status Tokens */
+	--info: rgb(var(--color-info-rgb));
+	--info-container: rgba(var(--color-info-rgb), 0.12);
+	--info-border: rgba(var(--color-info-rgb), 0.3);
+
+	--success: rgb(var(--color-success-rgb));
+	--success-container: rgba(var(--color-success-rgb), 0.12);
+	--success-border: rgba(var(--color-success-rgb), 0.3);
+
+	--warning: rgb(var(--color-warning-rgb));
+	--warning-hover: rgb(var(--color-warning-hover-rgb));
+	--warning-container: rgba(var(--color-warning-rgb), 0.12);
+	--warning-border: rgba(var(--color-warning-rgb), 0.3);
+	--on-warning: rgb(var(--color-on-warning-rgb));
+
+	--danger: rgb(var(--color-danger-rgb));
+	--danger-hover: rgb(var(--color-danger-hover-rgb));
+	--danger-container: rgba(var(--color-danger-rgb), 0.12);
+	--danger-border: rgba(var(--color-danger-rgb), 0.3);
+	--on-danger: rgb(var(--color-on-danger-rgb));
+
+	--error: var(--danger);
+	--error-container: var(--danger-container);
+	--error-border: var(--danger-border);
+
+	--status-online: var(--success);
+	--status-warning: var(--warning);
+	--status-error: var(--danger);
+	--status-inactive: var(--bg-surface-variant);
+
+	/* Semantic Typography Tokens */
+	--text-main: rgb(var(--color-text-main-rgb));
+	--text-muted: rgb(var(--color-text-muted-rgb));
+	--text-subtle: rgb(var(--color-text-subtle-rgb));
+	--text-white: rgb(var(--color-white-rgb));
+
+	--font-main: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
+
+	/* Border Radii */
+	--radius-xs: 4px;
+	--radius-sm: 0.5rem;
+	--radius-md: 0.75rem;
+	--radius-lg: 1rem;
+	--radius-xl: 16px;
+	--radius-full: 9999px;
+
+	/* Elevations & Shadows */
+	--shadow-sm: 0 2px 8px rgba(var(--color-black-rgb), 0.25);
+	--shadow-md: 0 4px 20px rgba(var(--color-black-rgb), 0.35);
+	--shadow-lg: 0 12px 32px rgba(var(--color-black-rgb), 0.5);
+	--shadow-xl: 0 24px 64px rgba(var(--color-black-rgb), 0.65);
+	--shadow-glow-primary: 0 0 12px rgba(var(--color-primary-rgb), 0.35);
+
+	/* Motion & Transitions */
+	--transition-fast: 0.15s ease;
+	--transition-base: 0.2s ease;
+	--transition-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	--transition-slow: 0.3s ease;
+
+	/* Layout Dimensions */
+	--sidebar-width: 280px;
+	--topbar-height: 64px;
+}
+
+/* ==========================================================================
+   2. Base Reset & Layout Container
+   ========================================================================== */
+*, *::before, *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body.app-body {
+	min-height: 100vh;
+	background-color: var(--bg-canvas);
+	color: var(--text-main);
+	font-family: var(--font-main);
+	display: flex;
+	overflow-x: hidden;
+	position: relative;
+	-webkit-font-smoothing: antialiased;
+}
+
+.main-wrapper {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	flex: 1;
+	/* A flex item is never narrower than its content by default; without
+	   this, long content makes the page wider than a phone screen. */
+	min-width: 0;
+}
+
+/* ==========================================================================
+   5. Main Workspace & Empty Canvas
+   ========================================================================== */
+main.main-workspace {
+	flex: 1 0 auto;
+	padding: 2.5rem;
+	max-width: 1440px;
+	width: 100%;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+.template-empty-canvas {
+	min-height: 60vh;
+	border: 2px dashed var(--border-color);
+	border-radius: var(--radius-xl);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 2.5rem;
+	background-color: rgba(var(--color-surface-rgb), 0.35);
+}
+
+.template-empty-icon {
+	font-size: 3.5rem;
+	color: var(--text-subtle);
+	margin-bottom: 1rem;
+	opacity: 0.6;
+}
+
+.template-empty-title {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-main);
+	margin-bottom: 0.5rem;
+}
+
+.template-empty-desc {
+	font-size: 0.95rem;
+	color: var(--text-muted);
+	max-width: 460px;
+	line-height: 1.6;
+}
+
+/* ==========================================================================
+   Account widgets: the signed-in user card and the Discord login button.
+   pagetemplate.js renders them into any [data-account] element (top navbar
+   or sidebar); those stylesheets adjust them for their spot.
+   ========================================================================== */
+.user-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.6rem 0.75rem;
+	border-radius: var(--radius-sm);
+	background-color: rgba(var(--color-surface-variant-rgb), 0.4);
+	border: 1px solid var(--border-color);
+	transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.user-card:hover {
+	background-color: rgba(var(--color-surface-variant-rgb), 0.7);
+	border-color: var(--primary);
+}
+
+.user-details {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	overflow: hidden;
+}
+
+.user-avatar {
+	width: 34px;
+	height: 34px;
+	border-radius: var(--radius-full);
+	object-fit: cover;
+	border: 1px solid var(--border-color);
+	flex-shrink: 0;
+}
+
+.user-info {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.user-name {
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--text-main);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.rank-soft-text {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+.logout-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-muted);
+	padding: 4px;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: color var(--transition-base), background-color var(--transition-base);
+}
+
+.logout-btn:hover {
+	color: var(--status-error);
+	background-color: var(--danger-container);
+}
+
+.logout-btn .material-symbols-outlined {
+	font-size: 1.15rem;
+}
+
+.login-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	width: 100%;
+	padding: 0.65rem 1rem;
+	border-radius: var(--radius-sm);
+	background-color: var(--brand-discord);
+	color: var(--text-white);
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 0.88rem;
+	transition: background-color var(--transition-base);
+}
+
+.login-btn:hover {
+	background-color: var(--brand-discord-hover);
+}
+
+.login-btn-icon {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. Master Template Dialogs & Loading Screen
+   ========================================================================== */
+.loading-overlay {
+	position: fixed;
+	inset: 0;
+	background-color: rgba(var(--color-canvas-rgb), 0.9);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+	transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+}
+
+.loading-overlay.hidden {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.spinner {
+	width: 40px;
+	height: 40px;
+	border: 3px solid rgba(var(--color-primary-rgb), 0.15);
+	border-top-color: var(--primary);
+	border-radius: var(--radius-full);
+	animation: spin 0.8s linear infinite;
+	margin-bottom: 1rem;
+}
+
+.loading-text {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Master Template Profile Modal */
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background-color: rgba(var(--color-backdrop-rgb), 0.75);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	z-index: 999;
+	padding: 1rem;
+}
+
+.modal-overlay.active {
+	display: flex;
+}
+
+.modal-content {
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-md);
+	width: 100%;
+	max-width: 440px;
+	overflow: visible;
+	box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1.25rem 1.5rem;
+	border-bottom: 1px solid var(--border-light);
+}
+
+.modal-header h3 {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--text-main);
+}
+
+.close-btn {
+	font-size: 1.5rem;
+	color: var(--text-muted);
+	cursor: pointer;
+	line-height: 1;
+}
+
+.close-btn:hover {
+	color: var(--text-main);
+}
+
+.modal-body {
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.profile-preview {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.75rem;
+	background-color: rgba(var(--color-surface-variant-rgb), 0.3);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+}
+
+.profile-preview img {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--radius-full);
+	object-fit: cover;
+	border: 1px solid var(--border-color);
+}
+
+.profile-preview-info h4 {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-main);
+}
+
+.modal-rank-soft-text {
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.form-group label {
+	font-size: 0.88rem;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.form-group select {
+	background-color: var(--bg-surface-variant);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-sm);
+	padding: 0.6rem 0.85rem;
+	color: var(--text-main);
+	font-family: var(--font-main);
+	font-size: 0.9rem;
+	outline: none;
+}
+
+.modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.75rem;
+	padding: 1rem 1.5rem;
+	border-top: 1px solid var(--border-light);
+	background-color: rgba(var(--color-canvas-rgb), 0.4);
+}
+
+/* ==========================================================================
+   8. Unified Button & Control Architecture
+   Deduplicated, Token-Driven Base Component System
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. Base Button Definition (Local Variables System)
+   -------------------------------------------------------------------------- */
+.btn,
+.test-btn,
+.btn-action,
+.nav-action-btn,
+.log-action-btn,
+.btn-server-action,
+.btn-edit-layout,
+.btn-save-layout,
+.btn-cancel-layout,
+.btn-retry-fetch,
+.btn-cat-action,
+.btn-save-config,
+.btn-clear-logs {
+	--btn-bg: var(--bg-surface-elevated);
+	--btn-color: var(--text-main);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: var(--bg-surface-variant);
+	--btn-hover-color: var(--primary);
+	--btn-hover-border: var(--primary-border);
+	--btn-padding: 0.55rem 1rem;
+	--btn-radius: var(--radius-sm);
+	--btn-font-size: 0.88rem;
+	--btn-font-weight: 600;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	padding: var(--btn-padding);
+	border-radius: var(--btn-radius);
+	font-size: var(--btn-font-size);
+	font-weight: var(--btn-font-weight);
+	cursor: pointer;
+	background: var(--btn-bg);
+	color: var(--btn-color);
+	border: 1px solid var(--btn-border);
+	transition: all var(--transition-base);
+	font-family: var(--font-main);
+	text-decoration: none;
+	user-select: none;
+	box-sizing: border-box;
+}
+
+.btn:hover,
+.test-btn:hover,
+.btn-action:hover,
+.nav-action-btn:hover,
+.log-action-btn:hover,
+.btn-server-action:hover,
+.btn-edit-layout:hover,
+.btn-save-layout:hover,
+.btn-cancel-layout:hover,
+.btn-retry-fetch:hover,
+.btn-cat-action:hover,
+.btn-save-config:hover,
+.btn-clear-logs:hover {
+	background: var(--btn-hover-bg);
+	color: var(--btn-hover-color);
+	border-color: var(--btn-hover-border);
+	transform: translateY(-1px);
+}
+
+.btn:active,
+.test-btn:active,
+.btn-action:active,
+.nav-action-btn:active,
+.log-action-btn:active,
+.btn-server-action:active,
+.btn-edit-layout:active,
+.btn-save-layout:active,
+.btn-cancel-layout:active,
+.btn-retry-fetch:active,
+.btn-cat-action:active,
+.btn-save-config:active,
+.btn-clear-logs:active {
+	transform: translateY(0);
+}
+
+.btn:disabled,
+.btn[disabled],
+.test-btn:disabled,
+.btn-action:disabled,
+.nav-action-btn:disabled,
+.btn-save-config:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+	pointer-events: none;
+}
+
+.btn .material-symbols-outlined,
+.test-btn .material-symbols-outlined,
+.btn-action .material-symbols-outlined,
+.nav-action-btn .material-symbols-outlined,
+.log-action-btn .material-symbols-outlined,
+.btn-server-action .material-symbols-outlined,
+.btn-edit-layout .material-symbols-outlined,
+.btn-save-layout .material-symbols-outlined,
+.btn-cancel-layout .material-symbols-outlined,
+.btn-retry-fetch .material-symbols-outlined,
+.btn-cat-action .material-symbols-outlined,
+.btn-save-config .material-symbols-outlined,
+.btn-clear-logs .material-symbols-outlined {
+	font-size: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   B. Standardized Theme Modifiers
+   -------------------------------------------------------------------------- */
+
+/* Primary Modifier */
+.btn.primary,
+.btn-primary,
+.test-btn.primary,
+.test-btn-primary,
+.btn-action.primary {
+	--btn-bg: var(--primary);
+	--btn-color: var(--on-primary);
+	--btn-border: transparent;
+	--btn-hover-bg: var(--primary-hover);
+	--btn-hover-color: var(--on-primary);
+	--btn-hover-border: transparent;
+}
+
+/* Secondary Modifier */
+.btn.secondary,
+.btn-secondary,
+.test-btn.secondary,
+.test-btn-secondary,
+.btn-action.secondary {
+	--btn-bg: var(--bg-surface-variant);
+	--btn-color: var(--text-main);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: rgba(var(--color-primary-rgb), 0.08);
+	--btn-hover-color: var(--text-main);
+	--btn-hover-border: var(--primary);
+}
+
+/* Info Modifier */
+.btn.info,
+.btn-info,
+.test-btn.info,
+.btn-action.info,
+.nav-action-btn.info {
+	--btn-bg: var(--info-container);
+	--btn-color: var(--info);
+	--btn-border: var(--info-border);
+	--btn-hover-bg: rgba(var(--color-info-rgb), 0.25);
+	--btn-hover-color: var(--info);
+	--btn-hover-border: var(--info);
+}
+
+/* Success Modifier */
+.btn.success,
+.btn-success,
+.test-btn.success,
+.btn-action.success,
+.nav-action-btn.success {
+	--btn-bg: var(--success-container);
+	--btn-color: var(--success);
+	--btn-border: var(--success-border);
+	--btn-hover-bg: rgba(var(--color-success-rgb), 0.25);
+	--btn-hover-color: var(--success);
+	--btn-hover-border: var(--success);
+}
+
+/* Warning Modifier */
+.btn.warning,
+.btn-warning,
+.test-btn.warning,
+.btn-action.warning,
+.nav-action-btn.warning {
+	--btn-bg: var(--warning-container);
+	--btn-color: var(--warning);
+	--btn-border: var(--warning-border);
+	--btn-hover-bg: rgba(var(--color-warning-rgb), 0.25);
+	--btn-hover-color: var(--warning);
+	--btn-hover-border: var(--warning);
+}
+
+/* Danger Modifier */
+.btn.danger,
+.btn-danger,
+.btn.error,
+.btn-error,
+.test-btn.danger,
+.btn-action.danger,
+.nav-action-btn.danger {
+	--btn-bg: var(--danger-container);
+	--btn-color: var(--danger);
+	--btn-border: var(--danger-border);
+	--btn-hover-bg: rgba(var(--color-danger-rgb), 0.25);
+	--btn-hover-color: var(--danger);
+	--btn-hover-border: var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   C. Contextual Button Variants & Specialized Overrides
+   -------------------------------------------------------------------------- */
+
+/* Interactive Action & Toolbar Controls */
+.btn-action,
+.log-action-btn {
+	--btn-padding: 0.55rem 0.95rem;
+	--btn-font-size: 0.82rem;
+}
+
+.btn-action.active,
+.log-action-btn.active {
+	--btn-bg: var(--primary-container);
+	--btn-color: var(--primary);
+	--btn-border: var(--primary);
+	--btn-hover-bg: var(--primary-container);
+	--btn-hover-color: var(--primary);
+	--btn-hover-border: var(--primary);
+}
+
+.btn-action.btn-primary-action,
+.log-action-btn.btn-primary-action,
+.btn-primary-action {
+	--btn-bg: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+	--btn-color: var(--bg-canvas);
+	--btn-border: transparent;
+	--btn-hover-bg: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+	--btn-hover-color: var(--bg-canvas);
+	--btn-hover-border: transparent;
+	box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.25);
+}
+
+.btn-action.btn-primary-action:hover,
+.log-action-btn.btn-primary-action:hover,
+.btn-primary-action:hover {
+	box-shadow: 0 6px 16px rgba(var(--color-primary-rgb), 0.35);
+}
+
+/* Syncing Animation for Action Buttons */
+.is-syncing .material-symbols-outlined {
+	animation: spinSync 0.8s linear infinite;
+}
+
+@keyframes spinSync {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+/* Dashboard Header & Layout Action Buttons */
+.btn-edit-layout {
+	--btn-bg: var(--bg-surface-elevated);
+	--btn-color: var(--text-main);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: var(--bg-surface-variant);
+	--btn-hover-color: var(--primary);
+	--btn-hover-border: var(--primary);
+	--btn-padding: 0.55rem 1.15rem;
+	--btn-font-size: 0.85rem;
+}
+
+.btn-save-layout {
+	--btn-bg: rgba(var(--color-success-rgb), 0.15);
+	--btn-color: var(--success);
+	--btn-border: rgba(var(--color-success-rgb), 0.4);
+	--btn-hover-bg: rgba(var(--color-success-rgb), 0.25);
+	--btn-hover-color: var(--success);
+	--btn-hover-border: var(--success);
+	--btn-padding: 0.55rem 1.15rem;
+	--btn-font-size: 0.85rem;
+	box-shadow: 0 0 12px rgba(var(--color-success-rgb), 0.2);
+}
+
+.btn-cancel-layout {
+	--btn-bg: rgba(var(--color-danger-rgb), 0.1);
+	--btn-color: var(--danger);
+	--btn-border: rgba(var(--color-danger-rgb), 0.3);
+	--btn-hover-bg: rgba(var(--color-danger-rgb), 0.2);
+	--btn-hover-color: var(--danger);
+	--btn-hover-border: var(--danger);
+	--btn-padding: 0.55rem 1.15rem;
+	--btn-font-size: 0.85rem;
+}
+
+/* Category & Card Inline Micro-Buttons */
+.btn-cat-action {
+	--btn-bg: var(--bg-surface-elevated);
+	--btn-color: var(--text-muted);
+	--btn-border: var(--border-light);
+	--btn-hover-bg: var(--bg-surface-variant);
+	--btn-hover-color: var(--text-main);
+	--btn-hover-border: var(--primary);
+	--btn-padding: 0.35rem 0.75rem;
+	--btn-radius: 6px;
+	--btn-font-size: 0.78rem;
+}
+
+.btn-cat-delete:hover {
+	--btn-hover-bg: rgba(var(--color-danger-rgb), 0.1);
+	--btn-hover-color: var(--danger);
+	--btn-hover-border: var(--danger);
+}
+
+.btn-card-edit {
+	width: 26px;
+	height: 26px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.85rem;
+	background: transparent;
+	border: none;
+	color: var(--text-muted);
+	cursor: pointer;
+	border-radius: var(--radius-xs);
+	transition: all var(--transition-base);
+}
+
+.btn-card-edit:hover {
+	color: var(--primary);
+	background: rgba(var(--color-primary-rgb), 0.12);
+}
+
+.btn-card-edit.btn-card-delete:hover {
+	color: var(--danger);
+	background: rgba(var(--color-danger-rgb), 0.18);
+}
+
+/* Server Card & Retry Action Buttons */
+.btn-server-action {
+	--btn-padding: 0.55rem 1rem;
+	--btn-font-size: 0.82rem;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.btn-server-action.btn-manage {
+	--btn-bg: var(--primary-container);
+	--btn-color: var(--primary);
+	--btn-border: rgba(var(--color-primary-rgb), 0.3);
+	--btn-hover-bg: rgba(var(--color-primary-rgb), 0.2);
+	--btn-hover-color: var(--text-white);
+	--btn-hover-border: var(--primary);
+	box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.15);
+}
+
+.btn-server-action.btn-invite {
+	--btn-bg: var(--secondary-container);
+	--btn-color: var(--secondary);
+	--btn-border: rgba(var(--color-secondary-rgb), 0.3);
+	--btn-hover-bg: rgba(var(--color-secondary-rgb), 0.22);
+	--btn-hover-color: var(--text-white);
+	--btn-hover-border: var(--secondary);
+	box-shadow: 0 4px 12px rgba(var(--color-secondary-rgb), 0.2);
+}
+
+.btn-retry-fetch {
+	--btn-bg: var(--bg-surface);
+	--btn-color: var(--text-main);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: var(--bg-surface-variant);
+	--btn-hover-color: var(--primary);
+	--btn-hover-border: var(--primary);
+	--btn-padding: 0.55rem 1.15rem;
+	--btn-font-size: 0.82rem;
+	margin-top: 0.5rem;
+}
+
+/* Filter Buttons & Chips */
+.filter-btn,
+.filter-chip,
+.log-filter-btn {
+	background: transparent;
+	border: none;
+	color: var(--text-muted);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 600;
+	padding: 0.35rem 0.75rem;
+	border-radius: 0.35rem;
+	cursor: pointer;
+	transition: all var(--transition-base);
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.filter-btn:hover,
+.filter-chip:hover,
+.log-filter-btn:hover {
+	color: var(--text-main);
+	background: rgba(var(--color-white-rgb), 0.05);
+}
+
+.filter-btn.active,
+.filter-chip.active,
+.log-filter-btn.active {
+	background: var(--primary);
+	color: var(--bg-canvas);
+	font-weight: 700;
+	box-shadow: 0 2px 8px rgba(var(--color-primary-rgb), 0.25);
+}
+
+.filter-btn .filter-count,
+.filter-chip .filter-count,
+.log-filter-btn .filter-count {
+	font-size: 0.68rem;
+	opacity: 0.85;
+	padding: 0.1rem 0.35rem;
+	border-radius: var(--radius-full);
+	background: rgba(var(--color-black-rgb), 0.25);
+}
+
+.filter-btn.active .filter-count,
+.filter-chip.active .filter-count,
+.log-filter-btn.active .filter-count {
+	background: rgba(var(--color-black-rgb), 0.2);
+	color: var(--bg-canvas);
+}
+
+/* Form Save & Submit Button */
+.btn-save-config {
+	--btn-bg: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+	--btn-color: var(--bg-canvas);
+	--btn-border: transparent;
+	--btn-hover-bg: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+	--btn-hover-color: var(--bg-canvas);
+	--btn-hover-border: transparent;
+	--btn-padding: 0.75rem 1.5rem;
+	box-shadow: 0 4px 14px rgba(var(--color-primary-rgb), 0.2);
+	width: fit-content;
+}
+
+.btn-save-config:hover {
+	box-shadow: 0 6px 18px rgba(var(--color-primary-rgb), 0.3);
+}
+
+/* Utility, Console & Search Action Buttons */
+.search-clear,
+.log-search-clear {
+	position: absolute;
+	right: 0.65rem;
+	background: none;
+	border: none;
+	color: var(--text-subtle);
+	font-size: 1.1rem;
+	cursor: pointer;
+	padding: 0;
+	display: none;
+	line-height: 1;
+}
+
+.search-clear:hover,
+.log-search-clear:hover {
+	color: var(--text-main);
+}
+
+.terminal-icon-btn {
+	background: none;
+	border: none;
+	color: var(--text-subtle);
+	cursor: pointer;
+	padding: 0.25rem;
+	border-radius: 0.25rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all var(--transition-base);
+}
+
+.terminal-icon-btn:hover {
+	color: var(--primary);
+	background: var(--primary-container);
+}
+
+.terminal-icon-btn .material-symbols-outlined {
+	font-size: 1.15rem;
+}
+
+.btn-clear-logs {
+	--btn-bg: transparent;
+	--btn-color: var(--text-muted);
+	--btn-border: var(--border-color);
+	--btn-hover-bg: transparent;
+	--btn-hover-color: var(--text-main);
+	--btn-hover-border: var(--primary);
+	--btn-padding: 0.3rem 0.65rem;
+	--btn-radius: 6px;
+	--btn-font-size: 0.8rem;
+}
+
+/* Skeleton Placeholder */
+.skeleton-btn {
+	width: 80px;
+	height: 34px;
+	border-radius: var(--radius-sm);
+	background: var(--bg-surface-variant);
+	flex-shrink: 0;
+}
+
+/* ==========================================================================
+   10. Global Custom Emojis & Emoji Preview Popup Component
+   ========================================================================== */
+.custom-emoji {
+	display: inline-block;
+	vertical-align: -0.22em;
+	width: 1.35em;
+	height: 1.35em;
+	min-width: 1.35em;
+	object-fit: contain;
+	cursor: pointer;
+	border-radius: var(--radius-xs);
+	transition: transform var(--transition-fast), filter var(--transition-fast);
+	margin: 0 0.15rem;
+}
+
+.custom-emoji:not([src]) {
+	visibility: hidden;
+}
+
+.custom-emoji[src] {
+	visibility: visible;
+}
+
+.custom-emoji:hover {
+	transform: scale(1.25);
+	filter: drop-shadow(0 0 6px rgba(var(--color-primary-rgb), 0.6));
+}
+
+.emoji-preview-popup {
+	position: fixed;
+	z-index: 999999;
+	background: var(--bg-surface-elevated);
+	border: 1px solid rgba(var(--color-primary-rgb), 0.35);
+	border-radius: var(--radius-md);
+	padding: 0.75rem 1rem;
+	box-shadow: var(--shadow-lg), 0 0 20px rgba(var(--color-primary-rgb), 0.15);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(6px) scale(0.96);
+	transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+	width: max-content;
+	max-width: 280px;
+}
+
+.emoji-preview-popup.active {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translateY(0) scale(1);
+}
+
+.emoji-popup-body {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+}
+
+.emoji-popup-preview-box {
+	width: 48px;
+	height: 48px;
+	background: rgba(var(--color-canvas-rgb), 0.7);
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-sm);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	padding: 4px;
+}
+
+.emoji-popup-img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.emoji-popup-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
+.emoji-popup-name {
+	font-family: var(--font-mono);
+	font-size: 0.92rem;
+	font-weight: 700;
+	color: var(--primary);
+}
+
+.emoji-popup-hint {
+	font-size: 0.7rem;
+	color: var(--text-subtle);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-weight: 600;
+}
+
+.emoji-popup-arrow {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: var(--bg-surface-elevated);
+	transform: rotate(45deg);
+	border: 1px solid rgba(var(--color-primary-rgb), 0.35);
+}
+
+.emoji-preview-popup[data-placement="top"] .emoji-popup-arrow {
+	bottom: -6px;
+	border-top: none;
+	border-left: none;
+}
+
+.emoji-preview-popup[data-placement="bottom"] .emoji-popup-arrow {
+	top: -6px;
+	border-bottom: none;
+	border-right: none;
+}
+
+/* ==========================================================================
+   12. Mobile Responsive Adjustments
+   (sidebar, topnavbar, and footer keep theirs in their own stylesheets)
+   ========================================================================== */
+@media (max-width: 768px) {
+	main.main-workspace {
+		padding: 1.25rem;
+	}
+}
